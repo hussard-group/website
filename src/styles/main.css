@@ -43,14 +43,14 @@ html {
         background var(--duration-panel) var(--ease-out),
         backdrop-filter var(--duration-panel) var(--ease-out),
         border-color var(--duration-panel) var(--ease-out);
-    border-bottom: var(--border-width) solid transparent;
+    border-block-end: var(--border-width) solid transparent;
 }
 
 .navbar.scrolled {
     background: color-mix(in oklch, var(--website-navbar-bg) var(--mix-share-70), transparent);
     backdrop-filter: blur(var(--blur-sm)) var(--vibrancy);
     -webkit-backdrop-filter: blur(var(--blur-sm)) var(--vibrancy);
-    border-bottom-color: var(--border-on-base-hairline);
+    border-block-end-color: var(--border-on-base-hairline);
 }
 
 .nav-mark {
@@ -94,7 +94,7 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
 
 .scene-pin {
     position: sticky;
-    top: 0;
+    inset-block-start: 0;
     display: flex;
     align-items: center;
     min-block-size: var(--viewport-block-d);
@@ -135,7 +135,7 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
 
 .zoom-pin {
     position: sticky;
-    top: 0;
+    inset-block-start: 0;
     block-size: var(--viewport-block-d);
     overflow: hidden;
     isolation: isolate;

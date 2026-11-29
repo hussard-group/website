@@ -4,24 +4,26 @@
     "license": "LicenseRef-Proprietary",
     "type": "module",
     "version": "0.1.0",
+    "engines": {
+        "node": ">=26.12.1"
+    },
     "scripts": {
         "dev": "astro dev",
         "build": "astro build",
         "preview": "astro preview",
         "astro": "astro",
-        "lint": "biome check .",
+        "check:tokens": "check-tokens",
+        "lint": "biome check . && bun run check:tokens",
         "format": "biome check --write ."
     },
     "dependencies": {
         "@sinstry-research/design": "link:../sinstry-research/design",
-        "astro": "^7.4.12",
+        "astro": "^7.4.13",
         "gsap": "^3.15.1"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.8",
-        "@sinstry-research/shared-ts": "link:../sinstry-research/shared-ts",
-        "jsdom": "^31.0.1",
-        "vitest": "^5.1.0"
+        "@biomejs/biome": "2.6.9",
+        "@sinstry-research/shared-ts": "link:../sinstry-research/shared-ts"
     },
-    "packageManager": "bun@1.4.4"
+    "packageManager": "bun@1.4.5"
 }
