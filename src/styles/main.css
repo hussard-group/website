@@ -10,8 +10,8 @@ html {
     opacity: 0;
     transform: translateY(var(--space-14));
     transition:
-        opacity 1.1s var(--ease-out),
-        transform 1.1s var(--ease-out);
+        opacity calc(var(--duration-slide) * 2) var(--ease-out),
+        transform calc(var(--duration-slide) * 2) var(--ease-out);
 }
 
 .js .fade.visible {
@@ -19,23 +19,35 @@ html {
     transform: translateY(0);
 }
 
+/* ===== Hero arrow ===== */
+.hero-arrow-icon {
+    inline-size: var(--icon-size-lg);
+    block-size: var(--icon-size-lg);
+}
+
 /* ===== Navbar (site chrome) ===== */
 .navbar {
     position: fixed;
     inset: 0 0 auto;
     z-index: var(--z-index-chrome-sticky);
-    padding-inline: max(var(--website-navbar-edge-inset, var(--space-8)), env(safe-area-inset-left, 0));
-    padding-block: max(var(--website-navbar-edge-inset, var(--space-8)), env(safe-area-inset-top, 0))
+    padding-inline: max(
+        var(--website-navbar-edge-inset, var(--space-8)),
+        env(safe-area-inset-left, 0)
+    );
+    padding-block: max(
+            var(--website-navbar-edge-inset, var(--space-8)),
+            env(safe-area-inset-top, 0)
+        )
         var(--website-navbar-edge-inset, var(--space-8));
     transition:
-        background 0.5s var(--ease-out),
-        backdrop-filter 0.5s var(--ease-out),
-        border-color 0.5s var(--ease-out);
+        background var(--duration-panel) var(--ease-out),
+        backdrop-filter var(--duration-panel) var(--ease-out),
+        border-color var(--duration-panel) var(--ease-out);
     border-bottom: var(--border-width) solid transparent;
 }
 
 .navbar.scrolled {
-    background: color-mix(in oklch, var(--website-navbar-bg) 72%, transparent);
+    background: color-mix(in oklch, var(--website-navbar-bg) var(--mix-share-70), transparent);
     backdrop-filter: blur(var(--blur-sm)) var(--vibrancy);
     -webkit-backdrop-filter: blur(var(--blur-sm)) var(--vibrancy);
     border-bottom-color: var(--border-on-base-hairline);
@@ -52,7 +64,7 @@ html {
     display: block;
     block-size: calc(var(--website-navbar-logo-height) * 2);
     inline-size: auto;
-    transition: opacity 0.5s var(--ease-out);
+    transition: opacity var(--duration-panel) var(--ease-out);
 }
 
 .nav-logo-alt {
@@ -99,7 +111,7 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
 }
 
 .js .scene .w {
-    opacity: 0.16;
+    opacity: var(--alpha-faint);
 }
 
 .scene .w.em,
@@ -160,7 +172,7 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
     fill: var(--color-black);
     font-family: var(--font-sans);
     font-weight: var(--font-weight-stat);
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-rung-16);
     text-anchor: middle;
     dominant-baseline: central;
 }
