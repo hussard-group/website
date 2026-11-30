@@ -1,6 +1,6 @@
 ---
 import '../styles/main.css';
-import { NeutralTriplet } from '@sinstry-research/design/tokens';
+import { CASCADE_STATEMENT, NeutralTriplet } from '@sinstry-research/design/tokens';
 import { oklchToHex } from '@sinstry-research/design/utils/color';
 import Footer from '../components/Footer.astro';
 import Navbar from '../components/Navbar.astro';
@@ -26,9 +26,7 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
     <head>
         <!-- First evaluated style: pins cascade layer precedence before any
              dev-injected <style> tag (see design styles/base/index.css). -->
-        <style is:inline>
-        @layer base, layout, components, utilities, overrides;
-        </style>
+        <style is:inline set:html={CASCADE_STATEMENT} />
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content={description}>
