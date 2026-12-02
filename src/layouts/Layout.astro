@@ -81,12 +81,11 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
         <Footer />
 
         <script>
+        import { fit } from '../lib/fit';
         import { reveal } from '../lib/reveal';
-        import { bindScrub, bindZoom } from '../lib/scrub';
 
         reveal(document.querySelectorAll('.fade'));
-        bindScrub(document.querySelectorAll('.scrub'));
-        bindZoom(document.querySelectorAll('.zoom'));
+        fit(document.querySelectorAll('.zoom'));
         </script>
     </body>
 </html>

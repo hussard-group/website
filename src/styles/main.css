@@ -110,10 +110,6 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
     color: var(--text-secondary);
 }
 
-.js .scene .w {
-    opacity: var(--alpha-faint);
-}
-
 .scene .w.em,
 .scene .w.sig {
     font-style: italic;
@@ -125,6 +121,75 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
 
 .scene-dim .w.sig {
     color: var(--text-heading);
+}
+
+/* ===== Scroll-driven scenes =====
+   The scene view timeline drives one registered custom property on the
+   pinned ancestor; each word derives its opacity from its sibling index.
+   No scroll listeners, no rects, no main-thread library. Unsupported
+   engines keep the static, fully visible text. */
+@property --scene-p {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@keyframes scene-p {
+    to {
+        --scene-p: 1;
+    }
+}
+
+@keyframes zoom-in {
+    to {
+        transform: scale(32);
+    }
+}
+
+@keyframes zoom-full-in {
+    0%,
+    55% {
+        opacity: 0;
+    }
+
+    92%,
+    100% {
+        opacity: 1;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .scene {
+            view-timeline: --scene block;
+            animation: scene-p linear both;
+            animation-timeline: --scene;
+            animation-range: cover;
+        }
+
+        .scene .w {
+            --lit: min(1, var(--scene-p) * 1.21951) * sibling-count();
+            opacity: calc(0.13 + 0.87 * clamp(0, var(--lit) - (sibling-index() - 1), 1));
+        }
+
+        .zoom {
+            view-timeline: --zoom block;
+        }
+
+        .zoom-word-text {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: zoom-in cubic-bezier(0.11, 0, 0.5, 0) both;
+            animation-timeline: --zoom;
+            animation-range: cover;
+        }
+
+        .zoom-full {
+            animation: zoom-full-in linear both;
+            animation-timeline: --zoom;
+            animation-range: cover;
+        }
+    }
 }
 
 /* ===== Zoom (media word mask) ===== */
@@ -206,7 +271,6 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
         padding-block: var(--section-padding-y-default);
     }
 
-    .js .scene .w,
     .js .fade {
         opacity: 1;
         transform: none;
