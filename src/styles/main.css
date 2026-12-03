@@ -129,7 +129,7 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
    No scroll listeners, no rects, no main-thread library. Unsupported
    engines keep the static, fully visible text. */
 @property --scene-p {
-    syntax: "<number>";
+    syntax: '<number>';
     inherits: true;
     initial-value: 0;
 }
@@ -168,7 +168,8 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
         }
 
         .scene .w {
-            --lit: min(1, var(--scene-p) * 1.21951) * sibling-count();
+            --siblings: sibling-count();
+            --lit: calc(min(1, var(--scene-p) * 1.21951) * var(--siblings));
             opacity: calc(0.13 + 0.87 * clamp(0, var(--lit) - (sibling-index() - 1), 1));
         }
 

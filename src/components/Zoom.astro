@@ -13,8 +13,8 @@ const { word = 'HUSSARD', src = '/assets/weld.mp4', poster = '/assets/rocket.jpg
             playsinline
             preload="metadata"
         >
-            <source src="/assets/weld.webm" type="video/webm" />
-            <source src={src} type="video/mp4" />
+            <source src="/assets/weld.webm" type="video/webm">
+            <source src={src} type="video/mp4">
         </video>
         <svg class="zoom-veil" aria-hidden="true" focusable="false">
             <defs>
@@ -25,17 +25,9 @@ const { word = 'HUSSARD', src = '/assets/weld.mp4', poster = '/assets/rocket.jpg
             </defs>
             <rect class="zoom-veil-rect" width="100%" height="100%" mask="url(#zoom-mask)" />
         </svg>
-        <video
-            class="zoom-full"
-            poster={poster}
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-        >
-            <source src="/assets/weld.webm" type="video/webm" />
-            <source src={src} type="video/mp4" />
+        <video class="zoom-full" poster={poster} autoplay muted loop playsinline preload="metadata">
+            <source src="/assets/weld.webm" type="video/webm">
+            <source src={src} type="video/mp4">
         </video>
     </div>
 </section>
