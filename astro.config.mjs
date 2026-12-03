@@ -1,3 +1,4 @@
+import { designSource } from '@sinstry-research/design/dev-resolve';
 import { createAstroHierarchyConfig } from '@sinstry-research/design/vite';
 import { defineConfig } from 'astro/config';
 
@@ -15,7 +16,7 @@ export default defineConfig({
         inlineStylesheets: 'auto',
     },
     vite: {
-        plugins: [...hierarchy.vitePlugins],
+        plugins: [...hierarchy.vitePlugins, designSource()],
         build: {
             target: 'esnext',
             reportCompressedSize: false,

@@ -9,13 +9,20 @@ const chevron = getSvgMarkup('chevron-down');
     data-theme="dark"
 >
     <div class="website-hero-video-overlay" aria-hidden="true"></div>
-    <img
-        class="website-hero-media"
-        src="/assets/rocket.jpg"
-        alt=""
-        loading="eager"
-        fetchpriority="high"
-    >
+    <picture>
+        <source srcset="/assets/rocket.avif" type="image/avif">
+        <source srcset="/assets/rocket.webp" type="image/webp">
+        <img
+            class="website-hero-media"
+            src="/assets/rocket.jpg"
+            alt=""
+            width="1536"
+            height="1022"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+        >
+    </picture>
     <div class="website-container inner">
         <header class="website-section-header">
             <h1 class="typo-display-1">To be human is to evolve.</h1>

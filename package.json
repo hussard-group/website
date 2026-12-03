@@ -10,6 +10,7 @@
     "scripts": {
         "dev": "astro dev",
         "build": "astro build",
+        "postbuild": "bun node_modules/@sinstry-research/design/scripts/font-preload.ts dist",
         "preview": "astro preview",
         "astro": "astro",
         "check:tokens": "check-tokens",
@@ -17,12 +18,12 @@
         "format": "biome check --write ."
     },
     "dependencies": {
-        "@sinstry-research/design": "link:../sinstry-research/design",
+        "@sinstry-research/design": "^7.4.35",
         "astro": "^7.4.14"
     },
     "devDependencies": {
         "@biomejs/biome": "2.6.9",
-        "@sinstry-research/shared-ts": "link:../sinstry-research/shared-ts"
+        "@sinstry-research/shared-ts": "^2.0.1"
     },
     "packageManager": "bun@1.4.5"
 }

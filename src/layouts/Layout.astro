@@ -9,12 +9,21 @@ import { canonical } from '../lib/site';
 export interface Props {
     title?: string;
     description?: string;
+    /** LCP image to preload from the head, e.g. "/assets/rocket.avif". */
+    preloadImage?: string | undefined;
 }
 
 const {
     title = 'Hussard',
     description = 'Hussard - A development group for a species that refuses to stop evolving.',
+    preloadImage,
 } = Astro.props;
+
+const preloadType = preloadImage?.endsWith('.avif')
+    ? 'image/avif'
+    : preloadImage?.endsWith('.webp')
+      ? 'image/webp'
+      : 'image/jpeg';
 
 const canonicalUrl = canonical(Astro.url.pathname);
 const neutral = NeutralTriplet('50');
@@ -33,6 +42,15 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
         <meta name="theme-color" content={themeColor}>
         <meta name="color-scheme" content="light dark">
         <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+        {preloadImage && (
+            <link
+                rel="preload"
+                as="image"
+                href={preloadImage}
+                type={preloadType}
+                fetchpriority="high"
+            />
+        )}
         <title>{title}</title>
         <link rel="canonical" href={canonicalUrl}>
 
@@ -86,6 +104,11 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
 
         reveal(document.querySelectorAll('.fade'));
         fit(document.querySelectorAll('.zoom'));
+        </script>
+        <script>
+        import { governQuality } from '@sinstry-research/design/platform';
+
+        governQuality();
         </script>
     </body>
 </html>
