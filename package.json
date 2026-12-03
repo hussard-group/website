@@ -14,11 +14,15 @@
         "preview": "astro preview",
         "astro": "astro",
         "check:tokens": "check-tokens",
-        "lint": "biome check . && bun run check:tokens",
-        "format": "biome check --write ."
+        "lint": "biome check . && bun run check:tokens && bun run audit:architecture",
+        "format": "biome check --write .",
+        "generate:icons": "bun node_modules/@sinstry-research/design/bin/app-icons.ts .",
+        "audit:architecture": "bun node_modules/@sinstry-research/design/scripts/audit/architecture.ts .",
+        "prebuild": "bun run generate:icons",
+        "check": "bun run generate:icons"
     },
     "dependencies": {
-        "@sinstry-research/design": "^7.4.36",
+        "@sinstry-research/design": "^7.4.38",
         "astro": "^7.4.14"
     },
     "devDependencies": {
