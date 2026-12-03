@@ -206,6 +206,7 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
     overflow: hidden;
     isolation: isolate;
     background: var(--color-black);
+    container-type: size;
 }
 
 .zoom-media {
@@ -240,6 +241,9 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
     letter-spacing: var(--tracking-rung-16);
     text-anchor: middle;
     dominant-baseline: central;
+    /* Cap-height bound (0.72em) and the measured 4.6em advance of the
+       seven-letter word; textLength pins the horizontal fit exactly. */
+    font-size: min(calc(100cqb / 0.72), calc(82cqi / 4.6));
 }
 
 /* ===== Footer params ===== */

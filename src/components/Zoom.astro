@@ -20,7 +20,15 @@ const { word = 'HUSSARD', src = '/assets/weld.mp4', poster = '/assets/rocket.jpg
             <defs>
                 <mask id="zoom-mask">
                     <rect class="zoom-cover" x="-5%" y="-5%" width="110%" height="110%" />
-                    <text class="zoom-word-text" x="50%" y="50%" font-size="160">{word}</text>
+                    <text
+                        class="zoom-word-text"
+                        x="50%"
+                        y="50%"
+                        textLength="82%"
+                        lengthAdjust="spacingAndGlyphs"
+                    >
+                        {word}
+                    </text>
                 </mask>
             </defs>
             <rect class="zoom-veil-rect" width="100%" height="100%" mask="url(#zoom-mask)" />
