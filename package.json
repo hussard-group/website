@@ -18,7 +18,7 @@
         "format": "biome check --write ."
     },
     "dependencies": {
-        "@sinstry-research/design": "^7.4.35",
+        "@sinstry-research/design": "^7.4.36",
         "astro": "^7.4.14"
     },
     "devDependencies": {
