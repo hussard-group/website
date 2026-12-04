@@ -22,7 +22,7 @@
         "check": "bun run generate:icons"
     },
     "dependencies": {
-        "@sinstry-research/design": "^7.4.43",
+        "@sinstry-research/design": "^7.4.44",
         "astro": "^7.4.14"
     },
     "devDependencies": {
