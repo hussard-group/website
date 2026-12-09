@@ -1,9 +1,10 @@
 ---
+import { content } from '../lib/content';
 ---
 
 <nav class="navbar" id="navbar">
     <a class="nav-mark" href="/">
-        <img src="/assets/logo.svg" alt="Hussard" width="250" height="250" class="nav-logo">
+        <img src="/assets/logo.svg" alt={content['nav.home'].format()} width="250" height="250" class="nav-logo">
         <img
             src="/assets/logo-light.svg"
             alt=""

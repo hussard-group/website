@@ -1,60 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const sections = [
-    {
-        title: '1. Data Controller',
-        content: 'The data controller is Hussard Group, contactable at hussard.group@proton.me.',
-    },
-    {
-        title: '2. Data We Collect',
-        content:
-            'We do not collect personal data automatically when you browse this site. We only process personal data that you voluntarily provide to us when you contact us by email.',
-    },
-    {
-        title: '3. Purpose of Processing',
-        content:
-            'Your data is used solely to respond to your contact requests and to maintain our professional relationship.',
-    },
-    {
-        title: '4. Legal Basis',
-        content:
-            'The processing is based on your consent, expressed by contacting us, and on our legitimate interest in responding to your requests.',
-    },
-    {
-        title: '5. Data Retention',
-        content:
-            'We retain your data for the duration necessary to process your request, and for a maximum of three years from our last contact, unless otherwise required by law.',
-    },
-    {
-        title: '6. Your Rights',
-        content:
-            'Under the GDPR, you have the right to access, rectify, erase, restrict processing, and port your data. You also have the right to object to processing and to lodge a complaint with the CNIL (French data protection authority).',
-    },
-    {
-        title: '7. Cookies',
-        content: 'This site does not use cookies or similar tracking technologies.',
-    },
-    {
-        title: '8. Third Parties',
-        content:
-            'We do not share your data with third parties. Your emails are processed through ProtonMail, which ensures end-to-end encryption.',
-    },
-];
+import { content, UPDATED, privacySections } from '../lib/content';
 ---
 
-<Layout title="Privacy Policy - Hussard">
+<Layout title={content['privacy.pageTitle'].format()}>
     <section class="website-section" data-theme="light">
         <div class="website-section-content content-width-article">
             <header class="website-stack website-stack--heading-body">
-                <h1 class="typo-h2">Privacy Policy</h1>
-                <p class="typo-body-lg">Last updated: June 16, 2026</p>
+                <h1 class="typo-h2">{content['privacy.title'].format()}</h1>
+                <p class="typo-body-lg">{content['legal.updated'].format({ date: UPDATED })}</p>
             </header>
             <div class="website-prose legal-prose">
-                {sections.map((s) => (
+                {privacySections.map((s) => (
                     <section class="website-stack website-stack--heading-body website-prose-section">
-                        <h3 class="typo-h3">{s.title}</h3>
-                        <p>{s.content}</p>
+                        <h2 class="typo-h3">{s.title}</h2>
+                        <p>{s.body}</p>
                     </section>
                 ))}
             </div>

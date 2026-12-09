@@ -10,19 +10,19 @@
     "scripts": {
         "dev": "astro dev",
         "build": "astro build",
-        "postbuild": "bun node_modules/@sinstry-research/design/scripts/font-preload.ts dist",
+        "postbuild": "bun node_modules/@hussard-group/design/scripts/font-preload.ts dist",
         "preview": "astro preview",
         "astro": "astro",
         "check:tokens": "check-tokens",
         "lint": "biome check . && bun run check:tokens && bun run audit:architecture",
         "format": "biome check --write .",
-        "generate:icons": "bun node_modules/@sinstry-research/design/bin/app-icons.ts .",
-        "audit:architecture": "bun node_modules/@sinstry-research/design/scripts/audit/architecture.ts .",
+        "generate:icons": "bun node_modules/@hussard-group/design/bin/app-icons.ts .",
+        "audit:architecture": "bun node_modules/@hussard-group/design/scripts/audit/architecture.ts .",
         "prebuild": "bun run generate:icons",
         "check": "bun run generate:icons"
     },
     "dependencies": {
-        "@sinstry-research/design": "^7.4.48",
+        "@hussard-group/design": "link:../design",
         "astro": "^7.4.14"
     },
     "devDependencies": {

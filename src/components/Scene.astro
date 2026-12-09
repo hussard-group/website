@@ -1,15 +1,39 @@
 ---
-export interface Props {
-    text: string;
+import { content } from '../lib/content';
+
+interface Props {
     dim?: boolean;
 }
 
-const { text, dim = false } = Astro.props;
+const { dim = false } = Astro.props;
 
-const words = text.split(' ').map((w) => ({
-    t: w.replace(/^[!*]/, ''),
-    c: `w${w.startsWith('!') ? ' sig' : w.startsWith('*') ? ' em' : ''}`,
-}));
+/* Words are built from the MF2 part stream: emphasis markup tags characters,
+   whitespace alone splits words, so punctuation crossing a markup boundary
+   stays attached to its word. */
+const words: { t: string; em: boolean }[] = [];
+let em = false;
+let current = '';
+let currentEm = false;
+const flush = () => {
+    if (current) words.push({ t: current, em: currentEm });
+    current = '';
+    currentEm = false;
+};
+for (const part of content['home.scene.text'].parts()) {
+    if (part.kind === 'markup-open' && part.name === 'em') em = true;
+    else if (part.kind === 'markup-close' && part.name === 'em') em = false;
+    else if (part.kind === 'text') {
+        for (const ch of part.value) {
+            if (/\s/.test(ch)) {
+                flush();
+            } else {
+                if (!current) currentEm = em;
+                current += ch;
+            }
+        }
+    }
+}
+flush();
 ---
 
 <section class={`scene scrub${dim ? ' scene-dim' : ''}`} data-theme={dim ? 'sub-light' : 'light'}>
@@ -18,7 +42,7 @@ const words = text.split(' ').map((w) => ({
             {words.map((w, i) => (
                 <>
                     {i > 0 && ' '}
-                    <span class={w.c}>{w.t}</span>
+                    <span class={w.em ? 'w em' : 'w'}>{w.t}</span>
                 </>
             ))}
         </p>

@@ -1,15 +1,16 @@
 ---
+import { content, YEAR } from '../lib/content';
 import { EMAIL } from '../lib/site';
 ---
 
 <footer class="website-footer">
     <div class="container bottom">
-        <p class="typo-caption">2026 Hussard Group</p>
+        <p class="typo-caption">{content['footer.copyright'].format({ year: YEAR })}</p>
         <nav class="legal">
-            <a href={`mailto:${EMAIL}`}>Contact</a>
-            <a href="/legal-notice">Legal Notice</a>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
+            <a href={`mailto:${EMAIL}`}>{content['footer.contact'].format()}</a>
+            <a href="/legal-notice">{content['footer.legal'].format()}</a>
+            <a href="/privacy">{content['footer.privacy'].format()}</a>
+            <a href="/terms">{content['footer.terms'].format()}</a>
         </nav>
     </div>
 </footer>

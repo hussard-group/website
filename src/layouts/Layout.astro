@@ -1,10 +1,11 @@
 ---
 import '../styles/main.css';
-import { oklchToHex } from '@sinstry-research/design/color';
-import { CASCADE_STATEMENT, NeutralTriplet } from '@sinstry-research/design/tokens';
+import { oklchToHex } from '@hussard-group/design/color';
+import { CASCADE_STATEMENT, NeutralTriplet } from '@hussard-group/design/tokens';
 import Footer from '../components/Footer.astro';
 import Navbar from '../components/Navbar.astro';
-import { canonical } from '../lib/site';
+import { content } from '../lib/content';
+import { canonical, EMAIL } from '../lib/site';
 
 export interface Props {
     title?: string;
@@ -14,8 +15,8 @@ export interface Props {
 }
 
 const {
-    title = 'Hussard',
-    description = 'Hussard - A development group for a species that refuses to stop evolving.',
+    title = content['site.title'].format(),
+    description = content['site.description'].format(),
     preloadImage,
 } = Astro.props;
 
@@ -75,8 +76,8 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
           "@type": "Organization",
           "name": "Hussard Group",
           "url": "https://hussard.group/",
-          "email": "hussard.group@proton.me",
-          "description": "A development group for a species that refuses to stop evolving."
+          "email": EMAIL,
+          "description": content['site.description'].format()
         },
         {
           "@type": "WebSite",
@@ -104,7 +105,7 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
         reveal(document.querySelectorAll('.fade'));
         </script>
         <script>
-        import { governQuality } from '@sinstry-research/design/platform';
+        import { governQuality } from '@hussard-group/design/platform';
 
         governQuality();
         </script>

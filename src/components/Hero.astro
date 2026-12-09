@@ -1,5 +1,6 @@
 ---
 import { getSvgMarkup } from '../lib/icons';
+import { content } from '../lib/content';
 
 const chevron = getSvgMarkup('chevron-down');
 ---
@@ -25,11 +26,11 @@ const chevron = getSvgMarkup('chevron-down');
     </picture>
     <div class="website-container inner">
         <header class="website-section-header">
-            <h1 class="typo-display-1">To be human is to evolve.</h1>
-            <p class="subtitle">The only species that builds its own future.</p>
+            <h1 class="typo-display-1">{content['home.hero.title'].format()}</h1>
+            <p class="subtitle">{content['home.hero.subtitle'].format()}</p>
         </header>
     </div>
-    <button type="button" class="arrow" id="hero-next" aria-label="Next section">
+    <button type="button" class="arrow" id="hero-next" aria-label={content['home.hero.next'].format()}>
         <svg
             class="hero-arrow-icon"
             aria-hidden="true"

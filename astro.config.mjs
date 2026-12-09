@@ -1,5 +1,5 @@
-import { designSource } from '@sinstry-research/design/dev-resolve';
-import { createAstroHierarchyConfig } from '@sinstry-research/design/vite';
+import { designSource } from '@hussard-group/design/dev-resolve';
+import { createAstroHierarchyConfig } from '@hussard-group/design/vite';
 import { defineConfig } from 'astro/config';
 
 const hierarchy = createAstroHierarchyConfig();
@@ -22,7 +22,7 @@ export default defineConfig({
             reportCompressedSize: false,
         },
         optimizeDeps: {
-            exclude: ['@sinstry-research/design'],
+            exclude: ['@hussard-group/design'],
         },
         server: {
             fs: {

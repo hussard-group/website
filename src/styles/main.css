@@ -1,4 +1,4 @@
-@import '@sinstry-research/design/styles/website.css';
+@import '@hussard-group/design/styles/website.css';
 
 /* ===== Site behavior ===== */
 html {
@@ -207,6 +207,9 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
     isolation: isolate;
     background: var(--color-black);
     container-type: size;
+    /* Cap-height bound (0.72em) and the measured 4.6em advance of the
+       seven-letter word; textLength pins the horizontal fit exactly. */
+    --zoom-word-size: min(calc(100cqb / 0.72), calc(82cqi / 4.6));
 }
 
 .zoom-media {
@@ -241,9 +244,7 @@ body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
     letter-spacing: var(--tracking-rung-16);
     text-anchor: middle;
     dominant-baseline: central;
-    /* Cap-height bound (0.72em) and the measured 4.6em advance of the
-       seven-letter word; textLength pins the horizontal fit exactly. */
-    font-size: min(calc(100cqb / 0.72), calc(82cqi / 4.6));
+    font-size: var(--zoom-word-size);
 }
 
 /* ===== Footer params ===== */
