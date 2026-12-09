@@ -1,17 +1,24 @@
 ---
 import { buttonAttrs } from '@hussard-group/design/button/recipe';
-import { content } from '../lib/content';
-import { EMAIL } from '../lib/site';
+import { messages } from '../lib/content';
+import { DEFAULT_LOCALE, EMAIL, type Locale } from '../lib/site';
+
+interface Props {
+    locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const dict = messages(locale);
 ---
 
 <section class="website-section website-cta-section" data-theme="light">
     <div class="website-container website-cta-center">
         <header class="website-section-header fade">
-            <h2 class="typo-h3">{content['home.cta.title'].format()}</h2>
+            <h2 class="typo-h3">{dict['home.cta.title'].format()}</h2>
         </header>
         <div class="website-cta-buttons fade" style="transition-delay: var(--duration-indicator);">
             <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href={`mailto:${EMAIL}`}>
-                {content['home.cta.action'].format()}
+                {dict['home.cta.action'].format()}
             </a>
         </div>
     </div>

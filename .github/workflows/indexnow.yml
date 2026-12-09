@@ -1,0 +1,44 @@
+name: IndexNow
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    submit:
+        if: vars.INDEXNOW_ENABLED == 'true'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: oven-sh/setup-bun@v2
+
+            - name: Submit updated URLs from live sitemap to IndexNow
+              env:
+                  INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+              run: |
+                  bun -e '
+                  const key = process.env.INDEXNOW_KEY;
+                  if (!key) process.exit(0);
+                  const xml = await fetch("https://hussard.group/sitemap.xml").then((r) => r.ok ? r.text() : "");
+                  const cutoff = Date.now() - 48 * 3600 * 1000;
+                  const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+                    .map((m) => ({
+                      loc: /<loc>([^<]+)<\/loc>/.exec(m[1])?.[1],
+                      lastmod: /<lastmod>([^<]+)<\/lastmod>/.exec(m[1])?.[1],
+                    }))
+                    .filter((e) => e.loc && (!e.lastmod || Date.parse(e.lastmod) >= cutoff))
+                    .map((e) => e.loc);
+                  if (urls.length === 0) process.exit(0);
+                  const res = await fetch("https://api.indexnow.org/indexnow", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json; charset=utf-8" },
+                    body: JSON.stringify({
+                      host: "hussard.group",
+                      key,
+                      keyLocation: `https://hussard.group/${key}.txt`,
+                      urlList: urls,
+                    }),
+                  });
+                  if (!res.ok) throw new Error(`IndexNow failed: ${res.status} ${await res.text()}`);
+                  console.log(`Submitted ${urls.length} URL(s) to IndexNow`);
+                  '

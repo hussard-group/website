@@ -1,0 +1,16 @@
+{
+    "name": "Hussard Group",
+    "short_name": "Hussard",
+    "description": "Industrial holding building autonomous artificial intelligence and perception systems.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#fbfcfd",
+    "theme_color": "#fbfcfd",
+    "icons": [
+        {
+            "src": "/assets/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

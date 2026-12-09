@@ -10,12 +10,13 @@
     "scripts": {
         "dev": "astro dev",
         "build": "astro build",
-        "postbuild": "bun node_modules/@hussard-group/design/scripts/font-preload.ts dist",
+        "postbuild": "bun node_modules/@hussard-group/design/scripts/font-preload.ts dist && bun scripts/emit-seo.ts dist",
         "preview": "astro preview",
         "astro": "astro",
         "check:tokens": "check-tokens",
         "lint": "biome check . && bun run check:tokens && bun run audit:architecture",
         "format": "biome check --write .",
+        "test": "bun test tests",
         "generate:icons": "bun node_modules/@hussard-group/design/bin/app-icons.ts .",
         "audit:architecture": "bun node_modules/@hussard-group/design/scripts/audit/architecture.ts .",
         "prebuild": "bun run generate:icons",
@@ -23,11 +24,11 @@
     },
     "dependencies": {
         "@hussard-group/design": "link:../design",
+        "@sinstry-research/shared-ts": "link:../shared-ts",
         "astro": "^7.4.14"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.9",
-        "@sinstry-research/shared-ts": "^2.0.1"
+        "@biomejs/biome": "2.6.9"
     },
     "packageManager": "bun@1.4.5"
 }

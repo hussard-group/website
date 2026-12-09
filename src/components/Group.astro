@@ -1,0 +1,35 @@
+---
+import { buttonAttrs } from '@hussard-group/design/button/recipe';
+import { messages } from '../lib/content';
+import { DEFAULT_LOCALE, type Locale, SINSTRY_URL } from '../lib/site';
+
+interface Props {
+    locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const dict = messages(locale);
+---
+
+<section class="website-section" data-theme="sub-light">
+    <div class="website-section-content">
+        <header class="website-stack website-stack--heading-body fade">
+            <h2 class="typo-h2">{dict['home.group.title'].format()}</h2>
+            <p class="typo-body-lg">{dict['home.group.body'].format()}</p>
+        </header>
+        <article class="website-stack website-stack--heading-body fade">
+            <h3 class="typo-h4">{dict['home.group.subsidiary.name'].format()}</h3>
+            <p class="typo-label-lg">{dict['home.group.subsidiary.role'].format()}</p>
+            <p class="typo-body">{dict['home.group.subsidiary.description'].format()}</p>
+            <div class="website-stack--body-cta">
+                <a
+                    {...buttonAttrs({ variant: 'solid', tone: 'neutral' })}
+                    href={locale === 'fr' ? `${SINSTRY_URL}/fr` : SINSTRY_URL}
+                    rel="noopener"
+                >
+                    {dict['home.group.subsidiary.action'].format()}
+                </a>
+            </div>
+        </article>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+---
+import Legal from '../../components/Legal.astro';
+import Layout from '../../layouts/Layout.astro';
+import { messages } from '../../lib/content';
+import { localeStaticPaths, localizePath, SITE_URL } from '../../lib/site';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const dict = messages(locale);
+---
+
+<Layout
+    locale={locale}
+    title={dict['privacy.pageTitle'].format()}
+    description={dict['privacy.description'].format()}
+    breadcrumbs={[
+        { name: dict['nav.home'].format(), url: `${SITE_URL}${localizePath('/', locale)}` },
+        {
+            name: dict['privacy.title'].format(),
+            url: `${SITE_URL}${localizePath('/privacy', locale)}`,
+        },
+    ]}
+>
+    <Legal
+        locale={locale}
+        kind="privacy"
+        sections={[
+            'controller',
+            'collect',
+            'purpose',
+            'basis',
+            'retention',
+            'rights',
+            'cookies',
+            'third',
+        ]}
+        showUpdated
+    />
+</Layout>

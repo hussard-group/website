@@ -1,11 +1,14 @@
 ---
-import { content } from '../lib/content';
+import { messages } from '../lib/content';
+import { DEFAULT_LOCALE, type Locale } from '../lib/site';
 
 interface Props {
     dim?: boolean;
+    locale?: Locale;
 }
 
-const { dim = false } = Astro.props;
+const { dim = false, locale = DEFAULT_LOCALE } = Astro.props;
+const dict = messages(locale);
 
 /* Words are built from the MF2 part stream: emphasis markup tags characters,
    whitespace alone splits words, so punctuation crossing a markup boundary
@@ -19,7 +22,7 @@ const flush = () => {
     current = '';
     currentEm = false;
 };
-for (const part of content['home.scene.text'].parts()) {
+for (const part of dict['home.scene.text'].parts()) {
     if (part.kind === 'markup-open' && part.name === 'em') em = true;
     else if (part.kind === 'markup-close' && part.name === 'em') em = false;
     else if (part.kind === 'text') {

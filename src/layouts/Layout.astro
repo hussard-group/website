@@ -2,21 +2,35 @@
 import '../styles/main.css';
 import { oklchToHex } from '@hussard-group/design/color';
 import { CASCADE_STATEMENT, NeutralTriplet } from '@hussard-group/design/tokens';
+import { type BreadcrumbEntry, head } from '@sinstry-research/shared-ts/seo';
 import Footer from '../components/Footer.astro';
 import Navbar from '../components/Navbar.astro';
-import { content } from '../lib/content';
-import { canonical, EMAIL } from '../lib/site';
+import { messages } from '../lib/content';
+import { DEFAULT_LOCALE, LOCALES, type Locale, localizePath, SITE_URL } from '../lib/site';
+import { buildPageSchema, OG_IMAGE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../seo/manifest';
 
 export interface Props {
     title?: string;
     description?: string;
+    locale?: Locale;
+    indexable?: boolean;
+    pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+    breadcrumbs?: readonly BreadcrumbEntry[];
+    hasHeroVideo?: boolean;
     /** LCP image to preload from the head, e.g. "/assets/rocket.avif". */
     preloadImage?: string | undefined;
 }
 
+const locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const dict = messages(locale);
+
 const {
-    title = content['site.title'].format(),
-    description = content['site.description'].format(),
+    title = dict['site.title'].format(),
+    description = dict['site.description'].format(),
+    indexable = true,
+    pageType = 'WebPage',
+    breadcrumbs,
+    hasHeroVideo = false,
     preloadImage,
 } = Astro.props;
 
@@ -26,23 +40,65 @@ const preloadType = preloadImage?.endsWith('.avif')
       ? 'image/webp'
       : 'image/jpeg';
 
-const canonicalUrl = canonical(Astro.url.pathname);
+const meta = head({
+    origin: SITE_URL,
+    path: Astro.url.pathname,
+    title,
+    description,
+    siteName: 'Hussard',
+    locale,
+    locales: LOCALES,
+    defaultLocale: DEFAULT_LOCALE,
+    localize: (path, target) => localizePath(path, target as Locale),
+    indexable,
+    image: OG_IMAGE,
+    imageWidth: OG_IMAGE_WIDTH,
+    imageHeight: OG_IMAGE_HEIGHT,
+    imageType: 'image/webp',
+    imageAlt: dict['home.hero.alt'].format(),
+    feeds: [
+        {
+            type: 'application/atom+xml',
+            title: 'Hussard Group Atom Feed',
+            href: `${SITE_URL}/feed.xml`,
+        },
+        {
+            type: 'application/feed+json',
+            title: 'Hussard Group JSON Feed',
+            href: `${SITE_URL}/feed.json`,
+        },
+    ],
+    llmsUrl: `${SITE_URL}/llms.txt`,
+});
+
+const schemaJson = buildPageSchema({
+    canonicalUrl: meta.canonical ?? `${SITE_URL}${Astro.url.pathname}`,
+    title,
+    description,
+    locale,
+    pageType,
+    breadcrumbs,
+    hasHeroVideo,
+});
+
 const neutral = NeutralTriplet('50');
 const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-context="website" data-theme="light">
+<html lang={locale} data-context="website" data-theme="light">
     <head>
         <!-- First evaluated style: pins cascade layer precedence before any
              dev-injected <style> tag (see design styles/base/index.css). -->
         <style is:inline set:html={CASCADE_STATEMENT} />
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content={description}>
+        <meta name="description" content={meta.description}>
+        <meta name="robots" content={meta.robots}>
         <meta name="theme-color" content={themeColor}>
         <meta name="color-scheme" content="light dark">
         <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+        <link rel="manifest" href="/manifest.json">
         {preloadImage && (
             <link
                 rel="preload"
@@ -52,52 +108,56 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
                 fetchpriority="high"
             />
         )}
-        <title>{title}</title>
-        <link rel="canonical" href={canonicalUrl}>
+        <title>{meta.title}</title>
+        {meta.canonical && <link rel="canonical" href={meta.canonical}>}
+        {meta.alternates.map((alt) => (
+            <link rel="alternate" hreflang={alt.hreflang} href={alt.href}>
+        ))}
+        {meta.feeds.map((feed) => (
+            <link rel="alternate" type={feed.type} title={feed.title} href={feed.href}>
+        ))}
+        {meta.llmsUrl && (
+            <link rel="alternate" type="text/markdown" title="LLMs Index" href={meta.llmsUrl}>
+        )}
 
-        <meta property="og:type" content="website">
-        <meta property="og:site_name" content="Hussard">
-        <meta property="og:title" content={title}>
-        <meta property="og:description" content={description}>
-        <meta property="og:url" content={canonicalUrl}>
-        <meta property="og:image" content="https://hussard.group/assets/rocket.jpg">
+        <meta property="og:type" content={meta.openGraph.type}>
+        <meta property="og:site_name" content={meta.openGraph.siteName}>
+        <meta property="og:title" content={meta.openGraph.title}>
+        <meta property="og:description" content={meta.openGraph.description}>
+        {meta.openGraph.url && <meta property="og:url" content={meta.openGraph.url}>}
+        <meta property="og:image" content={meta.openGraph.image}>
+        {meta.openGraph.imageWidth && (
+            <meta property="og:image:width" content={String(meta.openGraph.imageWidth)}>
+        )}
+        {meta.openGraph.imageHeight && (
+            <meta property="og:image:height" content={String(meta.openGraph.imageHeight)}>
+        )}
+        {meta.openGraph.imageType && (
+            <meta property="og:image:type" content={meta.openGraph.imageType}>
+        )}
+        <meta property="og:image:alt" content={meta.openGraph.imageAlt}>
+        <meta property="og:locale" content={meta.openGraph.locale}>
+        {meta.openGraph.alternateLocales.map((altLoc) => (
+            <meta property="og:locale:alternate" content={altLoc}>
+        ))}
 
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content={title}>
-        <meta name="twitter:description" content={description}>
-        <meta name="twitter:image" content="https://hussard.group/assets/rocket.jpg">
+        <meta name="twitter:card" content={meta.twitter.card}>
+        <meta name="twitter:title" content={meta.twitter.title}>
+        <meta name="twitter:description" content={meta.twitter.description}>
+        <meta name="twitter:image" content={meta.twitter.image}>
+        <meta name="twitter:image:alt" content={meta.twitter.imageAlt}>
 
-        <script
-            type="application/ld+json"
-            set:html={`{
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "name": "Hussard Group",
-          "url": "https://hussard.group/",
-          "email": EMAIL,
-          "description": content['site.description'].format()
-        },
-        {
-          "@type": "WebSite",
-          "name": "Hussard",
-          "url": "https://hussard.group/",
-          "inLanguage": "en"
-        }
-      ]
-    }`}
-        />
+        <script type="application/ld+json" set:html={schemaJson} />
         <script is:inline>
         document.documentElement.classList.add('js');
         </script>
     </head>
     <body>
-        <Navbar />
+        <Navbar locale={locale} />
         <main class="website-layout__main">
             <slot />
         </main>
-        <Footer />
+        <Footer locale={locale} currentPath={Astro.url.pathname} />
 
         <script>
         import { reveal } from '../lib/reveal';

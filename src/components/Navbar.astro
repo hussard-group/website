@@ -1,10 +1,24 @@
 ---
-import { content } from '../lib/content';
+import { messages } from '../lib/content';
+import { DEFAULT_LOCALE, type Locale, localizePath } from '../lib/site';
+
+interface Props {
+    locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const dict = messages(locale);
 ---
 
 <nav class="navbar" id="navbar">
-    <a class="nav-mark" href="/">
-        <img src="/assets/logo.svg" alt={content['nav.home'].format()} width="250" height="250" class="nav-logo">
+    <a class="nav-mark" href={localizePath('/', locale)}>
+        <img
+            src="/assets/logo.svg"
+            alt={dict['nav.home'].format()}
+            width="250"
+            height="250"
+            class="nav-logo"
+        >
         <img
             src="/assets/logo-light.svg"
             alt=""
