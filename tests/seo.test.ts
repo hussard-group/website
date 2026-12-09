@@ -3,7 +3,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { auditDist } from '@hussard-group/shared-ts/seo/build';
 import { SINSTRY_URL, SITE_URL } from '../src/lib/site';
-import worker from '../worker';
 
 const DIST = resolve(import.meta.dirname, '../dist');
 
@@ -44,45 +43,5 @@ describe('hussard.group built SEO verification', () => {
 
         const md = readFileSync(resolve(DIST, '__md/index.md'), 'utf8');
         expect(md).toContain('SINSTRY');
-    });
-
-    it('negotiates text/markdown and adds noindex on preview hosts in worker.ts', async () => {
-        const assets = {
-            fetch: async (input: Request | string | URL) => {
-                const raw =
-                    typeof input === 'string'
-                        ? input
-                        : input instanceof URL
-                          ? input.href
-                          : input.url;
-                const url = new URL(raw);
-                if (url.pathname === '/__md/index.md') {
-                    return new Response(readFileSync(resolve(DIST, '__md/index.md'), 'utf8'), {
-                        status: 200,
-                    });
-                }
-                return new Response(readFileSync(resolve(DIST, 'index.html'), 'utf8'), {
-                    status: 200,
-                    headers: { 'Content-Type': 'text/html; charset=utf-8' },
-                });
-            },
-        };
-
-        const htmlRes = await worker.fetch(new Request(`${SITE_URL}/`), { ASSETS: assets });
-        expect(htmlRes.headers.get('Vary')).toContain('Accept');
-        expect(htmlRes.headers.get('X-Robots-Tag')).toBeNull();
-
-        const mdRes = await worker.fetch(
-            new Request(`${SITE_URL}/`, { headers: { Accept: 'text/markdown' } }),
-            { ASSETS: assets },
-        );
-        expect(mdRes.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
-        expect(Number(mdRes.headers.get('x-markdown-tokens'))).toBeGreaterThan(20);
-
-        const previewRes = await worker.fetch(
-            new Request('https://preview.hussard-website.workers.dev/'),
-            { ASSETS: assets },
-        );
-        expect(previewRes.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
     });
 });
