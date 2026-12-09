@@ -1,5 +1,5 @@
 {
-    "extends": ["astro/tsconfigs/strict", "@sinstry-research/shared-ts/tsconfig.base"],
+    "extends": ["astro/tsconfigs/strict", "@hussard-group/shared-ts/tsconfig.base"],
     "compilerOptions": {
         "isolatedDeclarations": false,
         "declaration": false

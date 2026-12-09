@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { auditDist } from '@sinstry-research/shared-ts/seo/build';
+import { auditDist } from '@hussard-group/shared-ts/seo/build';
 import { SINSTRY_URL, SITE_URL } from '../src/lib/site';
 import worker from '../worker';
 

@@ -1,5 +1,5 @@
 {
     "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
-    "extends": ["@sinstry-research/shared-ts/configs/astro"],
+    "extends": ["@hussard-group/shared-ts/configs/astro"],
     "plugins": ["./node_modules/@hussard-group/design/artifacts/plugins/spacing.grit"]
 }

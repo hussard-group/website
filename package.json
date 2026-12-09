@@ -23,8 +23,8 @@
         "check": "bun run generate:icons"
     },
     "dependencies": {
-        "@hussard-group/design": "link:../design",
-        "@sinstry-research/shared-ts": "link:../shared-ts",
+        "@hussard-group/design": "^7.5.1",
+        "@hussard-group/shared-ts": "^2.0.3",
         "astro": "^7.4.14"
     },
     "devDependencies": {

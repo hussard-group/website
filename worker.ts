@@ -1,4 +1,4 @@
-import { type EdgeEnv, handleEdge } from '@sinstry-research/shared-ts/seo';
+import { type EdgeEnv, handleEdge } from '@hussard-group/shared-ts/seo';
 
 export default {
     fetch(request: Request, env: EdgeEnv): Promise<Response> {

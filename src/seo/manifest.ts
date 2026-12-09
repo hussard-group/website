@@ -13,9 +13,9 @@ import {
     video,
     webpage,
     website,
-} from '@sinstry-research/shared-ts/seo';
-import type { EmitPlan, MarkdownArtifact } from '@sinstry-research/shared-ts/seo/build';
-import { gitLastModified } from '@sinstry-research/shared-ts/seo/build';
+} from '@hussard-group/shared-ts/seo';
+import type { EmitPlan, MarkdownArtifact } from '@hussard-group/shared-ts/seo/build';
+import { gitLastModified } from '@hussard-group/shared-ts/seo/build';
 import { messages, sectionKeys, UPDATED } from '../lib/content';
 import {
     DEFAULT_LOCALE,
