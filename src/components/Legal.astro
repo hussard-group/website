@@ -17,7 +17,7 @@ const items = sectionKeys(locale, kind, sections);
 
 <section class="website-section" data-theme="light">
     <div class="website-section-content content-width-article">
-        <header class="website-stack website-stack--heading-body">
+        <header class="website-stack website-stack--associated">
             <h1 class="typo-display-hero">{title}</h1>
             {showUpdated && (
                 <p class="typo-body-lg">{dict['legal.updated'].format({ date: UPDATED })}</p>
@@ -25,7 +25,7 @@ const items = sectionKeys(locale, kind, sections);
         </header>
         <div class="website-prose legal-prose">
             {items.map((item) => (
-                <section class="website-stack website-stack--heading-body website-prose-section">
+                <section class="website-stack website-stack--associated website-prose-section">
                     <h2 class="typo-h3">{item.title}</h2>
                     <p>{item.body}</p>
                 </section>

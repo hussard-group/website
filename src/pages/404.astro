@@ -14,11 +14,11 @@ const dict = messages('en');
 >
     <section class="website-section" data-theme="light">
         <div class="website-section-content content-width-article">
-            <header class="website-stack website-stack--heading-body">
-                <h1 class="typo-display-hero">{dict['notFound.title'].format()}</h1>
-                <p class="typo-body-lg">{dict['notFound.body'].format()}</p>
-            </header>
-            <div class="website-stack--body-cta">
+            <div class="website-stack website-stack--separated">
+                <header class="website-stack website-stack--associated">
+                    <h1 class="typo-display-hero">{dict['notFound.title'].format()}</h1>
+                    <p class="typo-body-lg">{dict['notFound.body'].format()}</p>
+                </header>
                 <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href="/">
                     {dict['notFound.action'].format()}
                 </a>

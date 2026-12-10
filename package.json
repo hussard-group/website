@@ -23,7 +23,7 @@
         "check": "bun run generate:icons"
     },
     "dependencies": {
-        "@hussard-group/design": "^7.6.1",
+        "@hussard-group/design": "^7.6.3",
         "@hussard-group/shared-ts": "^2.0.3",
         "astro": "^7.4.14"
     },
