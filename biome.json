@@ -1,5 +1,8 @@
 {
     "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
     "extends": ["@hussard-group/shared-ts/configs/astro"],
-    "plugins": ["./node_modules/@hussard-group/design/artifacts/plugins/spacing.grit"]
+    "plugins": ["./node_modules/@hussard-group/design/artifacts/plugins/spacing.grit"],
+    "files": {
+        "includes": ["**", "!public/favicon.svg", "!public/logo.svg"]
+    }
 }

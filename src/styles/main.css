@@ -19,68 +19,6 @@ html {
     transform: translateY(0);
 }
 
-/* ===== Hero arrow ===== */
-.hero-arrow-icon {
-    inline-size: var(--icon-size-lg);
-    block-size: var(--icon-size-lg);
-}
-
-/* ===== Navbar (site chrome) ===== */
-.navbar {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: var(--z-index-chrome-sticky);
-    padding-inline: max(
-        var(--website-navbar-edge-inset, var(--space-8)),
-        env(safe-area-inset-left, 0)
-    );
-    padding-block: max(
-            var(--website-navbar-edge-inset, var(--space-8)),
-            env(safe-area-inset-top, 0)
-        )
-        var(--website-navbar-edge-inset, var(--space-8));
-    transition:
-        background var(--duration-panel) var(--ease-out),
-        backdrop-filter var(--duration-panel) var(--ease-out),
-        border-color var(--duration-panel) var(--ease-out);
-    border-block-end: var(--border-width) solid transparent;
-}
-
-.navbar.scrolled {
-    background: color-mix(in oklch, var(--website-navbar-bg) var(--mix-share-70), transparent);
-    backdrop-filter: blur(var(--blur-sm)) var(--vibrancy);
-    -webkit-backdrop-filter: blur(var(--blur-sm)) var(--vibrancy);
-    border-block-end-color: var(--border-on-base-hairline);
-}
-
-.nav-mark {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-}
-
-.nav-logo {
-    display: block;
-    block-size: calc(var(--website-navbar-logo-height) * 2);
-    inline-size: auto;
-    transition: opacity var(--duration-panel) var(--ease-out);
-}
-
-.nav-logo-alt {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-}
-
-body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo {
-    opacity: 0;
-}
-
-body:has(.website-hero--dark) .navbar:not(.scrolled) .nav-logo-alt {
-    opacity: 1;
-}
-
 /* ===== Scenes (pinned scroll manifesto) ===== */
 .scene {
     position: relative;

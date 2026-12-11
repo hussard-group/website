@@ -11,7 +11,7 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const dict = messages(locale);
 ---
 
-<section class="website-section" data-theme="sub-light">
+<section id="group" class="website-section" data-theme="sub-light">
     <div class="website-section-content">
         <header class="website-stack website-stack--associated fade">
             <h2 class="typo-display-section">{dict['home.group.title'].format()}</h2>

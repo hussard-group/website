@@ -1,0 +1,18 @@
+---
+import { frameViewBox } from '@hussard-group/design/brand';
+import { GROUP } from '@hussard-group/design/brand/group';
+---
+
+<svg class="brand-sprite" aria-hidden="true" width="0" height="0" focusable="false">
+    <symbol id="brand-mark" viewBox={frameViewBox(GROUP.frame)}>
+        {GROUP.paths.map((path) => <path d={path.data} fill-rule={path.fillRule} />)}
+    </symbol>
+</svg>
+
+<style>
+/* An inline 0x0 SVG still generates a line box, pushing the first section
+   below the viewport edge. Display block removes it from the line flow. */
+.brand-sprite {
+    display: block;
+}
+</style>

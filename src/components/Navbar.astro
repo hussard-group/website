@@ -1,37 +1,387 @@
 ---
+import { buttonAttrs, iconButtonAttrs } from '@hussard-group/design/button/recipe';
 import { messages } from '../lib/content';
-import { DEFAULT_LOCALE, type Locale, localizePath } from '../lib/site';
+import { getSvgMarkup } from '../lib/icons';
+import { DEFAULT_LOCALE, EMAIL, type Locale, localizePath, SINSTRY_URL } from '../lib/site';
+import BrandMark from './BrandMark.astro';
 
 interface Props {
     locale?: Locale;
+    headerTheme?: 'dark' | 'light';
 }
 
-const { locale = DEFAULT_LOCALE } = Astro.props;
+const { locale = DEFAULT_LOCALE, headerTheme = 'light' } = Astro.props;
 const dict = messages(locale);
+const home = localizePath('/', locale);
+const links = [
+    { label: dict['nav.vision'].format(), href: `${home}#vision`, external: false },
+    { label: dict['nav.group'].format(), href: `${home}#group`, external: false },
+    {
+        label: dict['nav.subsidiary'].format(),
+        href: locale === 'fr' ? `${SINSTRY_URL}/fr` : SINSTRY_URL,
+        external: true,
+    },
+];
+const cta = buttonAttrs({ variant: 'solid', tone: 'accent', size: 'md' });
+const trigger = iconButtonAttrs({ variant: 'surface', size: 'md' });
+const { class: triggerClass, ...triggerAttrs } = trigger;
+const menu = getSvgMarkup('menu');
+const close = getSvgMarkup('x');
 ---
 
-<nav class="navbar" id="navbar">
-    <a class="nav-mark" href={localizePath('/', locale)}>
-        <img
-            src="/assets/logo.svg"
-            alt={dict['nav.home'].format()}
-            width="250"
-            height="250"
-            class="nav-logo"
+<!-- responsive-shell: page-level composition owns viewport topology -->
+<header
+    class="website-navbar"
+    id="navbar"
+    data-navbar
+    data-at-top="true"
+    data-scrolled="false"
+    data-hidden="false"
+    data-theme={headerTheme}
+    data-theme-top={headerTheme}
+>
+    <div class="website-navbar__inner">
+        <a class="website-navbar__home" href={home} aria-label={dict['nav.homeLabel'].format()}>
+            <BrandMark class="nav-brand" />
+        </a>
+
+        <nav class="website-navbar__center" aria-label={dict['nav.primary'].format()}>
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    class="nav-link"
+                    data-variant="chrome"
+                    rel={link.external ? 'noopener' : undefined}
+                >
+                    {link.label}
+                </a>
+            ))}
+        </nav>
+
+        <div class="website-navbar__right">
+            <a {...cta} href={`mailto:${EMAIL}`}>{dict['nav.join'].format()}</a>
+            <button
+                type="button"
+                class={`${triggerClass} website-navbar__trigger`}
+                {...triggerAttrs}
+                commandfor="mobile-nav"
+                command="show-modal"
+                aria-controls="mobile-nav"
+                aria-expanded="false"
+                aria-label={dict['nav.open'].format()}
+            >
+                <svg
+                    class="nav-trigger-icon"
+                    aria-hidden="true"
+                    viewBox={menu.viewBox}
+                    fill="none"
+                    set:html={menu.inner}
+                />
+            </button>
+        </div>
+    </div>
+</header>
+
+<dialog
+    id="mobile-nav"
+    class="mobile-nav"
+    aria-label={dict['nav.mobile'].format()}
+    data-theme="dark"
+    closedby="any"
+>
+    <div class="mobile-nav__head">
+        <a class="mobile-nav__brand" href={home} aria-label={dict['nav.homeLabel'].format()}>
+            <BrandMark class="nav-brand" />
+        </a>
+        <button
+            type="button"
+            class="mobile-nav__close"
+            commandfor="mobile-nav"
+            command="close"
+            aria-label={dict['nav.close'].format()}
         >
-        <img
-            src="/assets/logo-light.svg"
-            alt=""
-            aria-hidden="true"
-            width="250"
-            height="250"
-            class="nav-logo nav-logo-alt"
-        >
-    </a>
-</nav>
+            <svg
+                class="nav-trigger-icon"
+                aria-hidden="true"
+                viewBox={close.viewBox}
+                fill="none"
+                set:html={close.inner}
+            />
+        </button>
+    </div>
+
+    <div class="mobile-nav__body">
+        <nav class="mobile-nav__nav" aria-label={dict['nav.primary'].format()}>
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    class="mobile-nav__row"
+                    rel={link.external ? 'noopener' : undefined}
+                >
+                    {link.label}
+                </a>
+            ))}
+        </nav>
+
+        <div class="mobile-nav__foot">
+            <a
+                {...buttonAttrs({ variant: 'solid', tone: 'accent', fullWidth: true })}
+                href={`mailto:${EMAIL}`}
+            >
+                {dict['nav.join'].format()}
+            </a>
+        </div>
+    </div>
+</dialog>
 
 <script>
 import { bindNav } from '../lib/nav';
 
 bindNav(document.getElementById('navbar'));
 </script>
+
+<style>
+.website-navbar {
+    --nav-block: var(--website-navbar-height);
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: var(--z-index-nav);
+    display: flex;
+    block-size: var(--nav-block);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    isolation: isolate;
+    transition:
+        translate var(--duration-slide) var(--ease-jerk-free),
+        background-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.website-navbar[data-scrolled='true'] {
+    background: var(--website-navbar-bg);
+    box-shadow: var(--shadow-sm);
+}
+
+.website-navbar[data-hidden='true'] {
+    translate: 0 -100%;
+}
+
+.website-navbar__inner {
+    position: relative;
+    z-index: var(--z-local-2);
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    padding-inline-start: max(
+        var(--website-navbar-edge-inset, var(--space-8)),
+        env(safe-area-inset-left, 0)
+    );
+    padding-inline-end: max(
+        var(--website-navbar-edge-inset, var(--space-8)),
+        env(safe-area-inset-right, 0)
+    );
+    padding-block-start: max(
+        var(--website-navbar-edge-inset, var(--space-8)),
+        env(safe-area-inset-top, 0)
+    );
+    padding-block-end: var(--website-navbar-edge-inset, var(--space-8));
+}
+
+.website-navbar__home {
+    display: flex;
+    align-items: center;
+    flex: none;
+    margin-inline-end: var(--space-8);
+    margin-inline-start: var(--nav-link-padding-x);
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+:global(.nav-brand) {
+    display: block;
+    block-size: calc(var(--website-navbar-logo-height) * 4 / 3);
+    inline-size: auto;
+}
+
+.website-navbar__center {
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: fit-content;
+    display: flex;
+    align-items: center;
+    inset-block-start: max(
+        var(--website-navbar-edge-inset, var(--space-8)),
+        env(safe-area-inset-top, 0)
+    );
+    inset-block-end: var(--website-navbar-edge-inset, var(--space-8));
+    gap: var(--space-3);
+}
+
+.website-navbar__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-inline-start: auto;
+    padding: var(--website-navbar-row-pad, var(--space-2));
+}
+
+.website-navbar__trigger {
+    display: none;
+}
+
+.nav-trigger-icon {
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+}
+
+.mobile-nav {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    padding: 0;
+    border: 0;
+    background: var(--website-bg-dark);
+    color: var(--text-primary);
+    color-scheme: dark;
+    display: none;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    translate: 100% 0;
+    transition:
+        translate var(--duration-slide) var(--ease-jerk-free),
+        display var(--duration-slide) allow-discrete,
+        overlay var(--duration-slide) allow-discrete;
+}
+
+.mobile-nav[open] {
+    display: grid;
+    translate: 0 0;
+}
+
+@starting-style {
+    .mobile-nav[open] {
+        translate: 100% 0;
+    }
+}
+
+.mobile-nav::backdrop {
+    background: transparent;
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.mobile-nav__head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-4);
+    min-block-size: calc(
+        var(--nav-trigger-size) +
+        2 *
+        var(--space-4) +
+        env(safe-area-inset-top, 0px)
+    );
+    padding-block: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-4);
+    padding-inline: max(var(--website-navbar-edge-inset), env(safe-area-inset-left))
+        max(var(--website-navbar-edge-inset), env(safe-area-inset-right));
+}
+
+.mobile-nav__brand {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.mobile-nav__close {
+    --icon-size: calc(var(--nav-trigger-size) * 0.55);
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--nav-trigger-size);
+    block-size: var(--nav-trigger-size);
+    padding: calc((var(--nav-trigger-size) - var(--icon-size)) / 2);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.mobile-nav__body {
+    min-block-size: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: var(--space-6) max(var(--space-8), env(safe-area-inset-bottom));
+    padding-inline: max(var(--space-8), env(safe-area-inset-left))
+        max(var(--space-8), env(safe-area-inset-right));
+}
+
+.mobile-nav__nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-nav__row {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--control-height-xl);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-block-end: var(--border-width) solid var(--border-on-card-hairline);
+    font-size: var(--recipe-headline-medium-font-size);
+    line-height: var(--recipe-headline-medium-line-height);
+    letter-spacing: var(--recipe-headline-medium-letter-spacing);
+    font-weight: var(--font-weight-display);
+}
+
+.mobile-nav__foot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    margin-block-start: auto;
+    padding-block-start: var(--space-11);
+}
+
+@media (--max-lg) {
+    .website-navbar {
+        --nav-block: calc(var(--website-navbar-height) + env(safe-area-inset-top, 0));
+    }
+
+    .website-navbar__inner {
+        padding-block-start: calc(var(--space-4) + env(safe-area-inset-top, 0));
+        padding-block-end: var(--space-4);
+    }
+
+    .website-navbar__home {
+        margin-inline: 0;
+    }
+
+    .website-navbar__center,
+    .website-navbar__right .button {
+        display: none;
+    }
+
+    .website-navbar__right {
+        padding: 0;
+    }
+
+    .website-navbar__trigger {
+        display: inline-flex;
+    }
+}
+</style>

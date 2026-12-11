@@ -31,9 +31,9 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const SINSTRY_ORG_ID = `${SINSTRY_URL}/#organization`;
 
-export const OG_IMAGE = `${SITE_URL}/assets/rocket.webp`;
-export const OG_IMAGE_WIDTH = 1536;
-export const OG_IMAGE_HEIGHT = 1022;
+export const OG_IMAGE = `${SITE_URL}/assets/horse.webp`;
+export const OG_IMAGE_WIDTH = 3840;
+export const OG_IMAGE_HEIGHT = 2160;
 
 export interface PageGraphInput {
     readonly canonicalUrl: string;
@@ -59,7 +59,7 @@ export function buildPageSchema(input: PageGraphInput): string {
             email: EMAIL,
             logo: {
                 '@type': 'ImageObject',
-                url: `${SITE_URL}/assets/logo.svg`,
+                url: `${SITE_URL}/logo.svg`,
                 width: 250,
                 height: 250,
             },
@@ -107,7 +107,7 @@ export function buildPageSchema(input: PageGraphInput): string {
                 id: `${input.canonicalUrl}#weld-video`,
                 name: 'Hussard Group Industrial Engineering',
                 description: dict['home.group.body'].format(),
-                thumbnailUrl: `${SITE_URL}/assets/rocket.jpg`,
+                thumbnailUrl: `${SITE_URL}/assets/rocket.webp`,
                 contentUrl: `${SITE_URL}/assets/weld.mp4`,
                 uploadDate: UPDATED,
                 publisherId: ORG_ID,
@@ -272,7 +272,7 @@ export function buildEmitPlan(cwd: string): EmitPlan {
                     ? {
                           videos: [
                               {
-                                  thumbnailLoc: `${SITE_URL}/assets/rocket.jpg`,
+                                  thumbnailLoc: `${SITE_URL}/assets/rocket.webp`,
                                   title: content.title,
                                   description: content.description,
                                   contentLoc: `${SITE_URL}/assets/weld.mp4`,

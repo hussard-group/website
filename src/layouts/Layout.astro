@@ -3,6 +3,7 @@ import '../styles/main.css';
 import { oklchToHex } from '@hussard-group/design/color';
 import { CASCADE_STATEMENT, NeutralTriplet } from '@hussard-group/design/tokens';
 import { type BreadcrumbEntry, head } from '@hussard-group/shared-ts/seo';
+import BrandSprite from '../components/BrandSprite.astro';
 import Footer from '../components/Footer.astro';
 import Navbar from '../components/Navbar.astro';
 import { messages } from '../lib/content';
@@ -17,7 +18,8 @@ export interface Props {
     pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
     breadcrumbs?: readonly BreadcrumbEntry[];
     hasHeroVideo?: boolean;
-    /** LCP image to preload from the head, e.g. "/assets/rocket.avif". */
+    headerTheme?: 'dark' | 'light';
+    /** LCP image to preload from the head, e.g. "/assets/horse.webp". */
     preloadImage?: string | undefined;
 }
 
@@ -31,6 +33,7 @@ const {
     pageType = 'WebPage',
     breadcrumbs,
     hasHeroVideo = false,
+    headerTheme = 'light',
     preloadImage,
 } = Astro.props;
 
@@ -97,7 +100,9 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
         <meta name="robots" content={meta.robots}>
         <meta name="theme-color" content={themeColor}>
         <meta name="color-scheme" content="light dark">
-        <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="manifest" href="/manifest.json">
         {preloadImage && (
             <link
@@ -153,7 +158,8 @@ const themeColor = oklchToHex(neutral.l, neutral.c, neutral.h);
         </script>
     </head>
     <body>
-        <Navbar locale={locale} />
+        <BrandSprite />
+        <Navbar locale={locale} headerTheme={headerTheme} />
         <main class="website-layout__main">
             <slot />
         </main>

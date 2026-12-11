@@ -1,6 +1,5 @@
 ---
 import { messages } from '../lib/content';
-import { getSvgMarkup } from '../lib/icons';
 import { DEFAULT_LOCALE, type Locale } from '../lib/site';
 
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
 
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const dict = messages(locale);
-const chevron = getSvgMarkup('chevron-down');
 ---
 
 <section
@@ -17,49 +15,20 @@ const chevron = getSvgMarkup('chevron-down');
     data-theme="dark"
 >
     <div class="website-hero-video-overlay" aria-hidden="true"></div>
-    <picture>
-        <source srcset="/assets/rocket.avif" type="image/avif">
-        <source srcset="/assets/rocket.webp" type="image/webp">
-        <img
-            class="website-hero-media"
-            src="/assets/rocket.jpg"
-            alt={dict['home.hero.alt'].format()}
-            width="1536"
-            height="1022"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-        >
-    </picture>
+    <img
+        class="website-hero-media"
+        src="/assets/horse.webp"
+        alt={dict['home.hero.alt'].format()}
+        width="3840"
+        height="2160"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+    >
     <div class="website-container inner">
         <header class="website-section-header" data-title-role="display-hero">
             <span class="typo-eyebrow">{dict['home.hero.eyebrow'].format()}</span>
             <h1 class="typo-display-hero">{dict['home.hero.title'].format()}</h1>
         </header>
     </div>
-    <button type="button" class="arrow" id="hero-next" aria-label={dict['home.hero.next'].format()}>
-        <svg
-            class="hero-arrow-icon"
-            aria-hidden="true"
-            viewBox={chevron.viewBox}
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            set:html={chevron.inner}
-        />
-    </button>
 </section>
-
-<script>
-import { scrollToEl } from '../lib/scroll';
-
-const btn = document.getElementById('hero-next');
-const hero = btn?.closest('.website-hero');
-btn?.addEventListener('click', () => {
-    const next = (hero?.nextElementSibling ??
-        hero?.parentElement?.nextElementSibling) as HTMLElement | null;
-    if (next) scrollToEl(next);
-});
-</script>
