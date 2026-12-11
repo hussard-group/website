@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { auditDist } from '@hussard-group/shared-ts/seo/build';
-import { SINSTRY_URL, SITE_URL } from '../src/lib/site';
+import { HUSSARD_AI_URL, SITE_URL } from '../src/lib/site';
 
 const DIST = resolve(import.meta.dirname, '../dist');
 
@@ -27,10 +27,10 @@ describe('hussard.group built SEO verification', () => {
 
         const homeHtml = readFileSync(resolve(DIST, 'index.html'), 'utf8');
         expect(homeHtml).toContain(`"@id":"${SITE_URL}/#organization"`);
-        expect(homeHtml).toContain(`"@id":"${SINSTRY_URL}/#organization"`);
+        expect(homeHtml).toContain(`"@id":"${HUSSARD_AI_URL}/#organization"`);
         expect(homeHtml).not.toContain('EMAIL');
         expect(homeHtml).not.toContain("content['site.description']");
-        expect(homeHtml).toContain(SINSTRY_URL);
+        expect(homeHtml).toContain(HUSSARD_AI_URL);
 
         const headers = readFileSync(resolve(DIST, '_headers'), 'utf8');
         expect(headers).not.toContain('*/');
@@ -38,10 +38,10 @@ describe('hussard.group built SEO verification', () => {
         expect(headers).toContain('Use-As-Dictionary');
 
         const sitemap = readFileSync(resolve(DIST, 'sitemap.xml'), 'utf8');
-        expect(sitemap).toContain('<video:video>');
+        expect(sitemap).toContain(`<loc>${SITE_URL}/</loc>`);
         expect(sitemap).toContain('hreflang="x-default"');
 
         const md = readFileSync(resolve(DIST, '__md/index.md'), 'utf8');
-        expect(md).toContain('SINSTRY');
+        expect(md).toContain('Hussard AI');
     });
 });

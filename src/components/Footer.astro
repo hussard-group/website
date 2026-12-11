@@ -1,31 +1,39 @@
 ---
 import { messages, YEAR } from '../lib/content';
-import { DEFAULT_LOCALE, EMAIL, type Locale, localizePath, SINSTRY_URL } from '../lib/site';
+import {
+    DEFAULT_LOCALE,
+    EMAIL,
+    HUSSARD_AI_URL,
+    HUSSARD_MANUFACTURING_URL,
+    type Locale,
+    localizePath,
+} from '../lib/site';
 
 interface Props {
     locale?: Locale;
-    currentPath?: string;
 }
 
-const { locale = DEFAULT_LOCALE, currentPath = '/' } = Astro.props;
+const { locale = DEFAULT_LOCALE } = Astro.props;
 const dict = messages(locale);
-const otherLocale: Locale = locale === 'fr' ? 'en' : 'fr';
 ---
 
 <footer class="website-footer">
-    <div class="container bottom">
+    <div
+        class="container bottom"
+        style="padding-inline: min(var(--space-28), var(--container-padding-x));"
+    >
         <p class="typo-caption">{dict['footer.copyright'].format({ year: YEAR })}</p>
         <nav class="legal">
             <a href={`mailto:${EMAIL}`}>{dict['footer.contact'].format()}</a>
-            <a href={locale === 'fr' ? `${SINSTRY_URL}/fr` : SINSTRY_URL} rel="noopener">
+            <a href={locale === 'fr' ? `${HUSSARD_AI_URL}/fr` : HUSSARD_AI_URL} rel="noopener">
                 {dict['footer.subsidiary'].format()}
+            </a>
+            <a href={HUSSARD_MANUFACTURING_URL} rel="noopener">
+                {dict['footer.manufacturing'].format()}
             </a>
             <a href={localizePath('/legal-notice', locale)}>{dict['footer.legal'].format()}</a>
             <a href={localizePath('/privacy', locale)}>{dict['footer.privacy'].format()}</a>
             <a href={localizePath('/terms', locale)}>{dict['footer.terms'].format()}</a>
-            <a href={localizePath(currentPath, otherLocale)} hreflang={otherLocale}>
-                {dict['footer.language'].format()}
-            </a>
         </nav>
     </div>
 </footer>

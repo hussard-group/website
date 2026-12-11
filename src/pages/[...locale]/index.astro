@@ -1,12 +1,19 @@
 ---
+import Company from '../../components/Company.astro';
 import Cta from '../../components/Cta.astro';
-import Group from '../../components/Group.astro';
+import Definition from '../../components/Definition.astro';
+import Enemy from '../../components/Enemy.astro';
 import Hero from '../../components/Hero.astro';
-import Scene from '../../components/Scene.astro';
-import Zoom from '../../components/Zoom.astro';
+import Manifesto from '../../components/Manifesto.astro';
 import Layout from '../../layouts/Layout.astro';
 import { messages } from '../../lib/content';
-import { localeStaticPaths, localizePath, SITE_URL } from '../../lib/site';
+import {
+    HUSSARD_AI_URL,
+    HUSSARD_MANUFACTURING_URL,
+    localeStaticPaths,
+    localizePath,
+    SITE_URL,
+} from '../../lib/site';
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -20,14 +27,34 @@ const dict = messages(locale);
     description={dict['site.description'].format()}
     headerTheme="dark"
     preloadImage="/assets/horse.webp"
-    hasHeroVideo={true}
     breadcrumbs={[
         { name: dict['nav.home'].format(), url: `${SITE_URL}${localizePath('/', locale)}` },
     ]}
 >
     <Hero locale={locale} />
-    <Scene locale={locale} />
-    <Zoom word={dict['home.zoom.word'].format()} />
-    <Group locale={locale} />
+    <Manifesto locale={locale} />
+    <Definition locale={locale} />
+    <Enemy locale={locale} />
+    <Company
+        id="ai"
+        theme="sub-light"
+        eyebrow={dict['home.ai.eyebrow'].format()}
+        title={dict['home.ai.title'].format()}
+        bodies={[dict['home.ai.body1'].format(), dict['home.ai.body2'].format()]}
+        action={dict['home.ai.action'].format()}
+        href={locale === 'fr' ? `${HUSSARD_AI_URL}/fr` : HUSSARD_AI_URL}
+    />
+    <Company
+        id="manufacturing"
+        theme="light"
+        eyebrow={dict['home.manufacturing.eyebrow'].format()}
+        title={dict['home.manufacturing.title'].format()}
+        bodies={[
+            dict['home.manufacturing.body1'].format(),
+            dict['home.manufacturing.body2'].format(),
+        ]}
+        action={dict['home.manufacturing.action'].format()}
+        href={HUSSARD_MANUFACTURING_URL}
+    />
     <Cta locale={locale} />
 </Layout>

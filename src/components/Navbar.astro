@@ -2,7 +2,7 @@
 import { buttonAttrs, iconButtonAttrs } from '@hussard-group/design/button/recipe';
 import { messages } from '../lib/content';
 import { getSvgMarkup } from '../lib/icons';
-import { DEFAULT_LOCALE, EMAIL, type Locale, localizePath, SINSTRY_URL } from '../lib/site';
+import { DEFAULT_LOCALE, EMAIL, type Locale, localizePath } from '../lib/site';
 import BrandMark from './BrandMark.astro';
 
 interface Props {
@@ -13,20 +13,29 @@ interface Props {
 const { locale = DEFAULT_LOCALE, headerTheme = 'light' } = Astro.props;
 const dict = messages(locale);
 const home = localizePath('/', locale);
+const currentPath = Astro.url.pathname;
+const locales = [
+    { code: 'en', name: 'English' },
+    { code: 'fr', name: 'Français' },
+] as const;
 const links = [
-    { label: dict['nav.vision'].format(), href: `${home}#vision`, external: false },
-    { label: dict['nav.group'].format(), href: `${home}#group`, external: false },
     {
         label: dict['nav.subsidiary'].format(),
-        href: locale === 'fr' ? `${SINSTRY_URL}/fr` : SINSTRY_URL,
-        external: true,
+        href: `${home}#ai`,
+        external: false,
+    },
+    {
+        label: dict['nav.manufacturing'].format(),
+        href: `${home}#manufacturing`,
+        external: false,
     },
 ];
-const cta = buttonAttrs({ variant: 'solid', tone: 'accent', size: 'md' });
 const trigger = iconButtonAttrs({ variant: 'surface', size: 'md' });
 const { class: triggerClass, ...triggerAttrs } = trigger;
+const localeTrigger = iconButtonAttrs({ variant: 'chrome' });
 const menu = getSvgMarkup('menu');
 const close = getSvgMarkup('x');
+const globe = getSvgMarkup('world');
 ---
 
 <!-- responsive-shell: page-level composition owns viewport topology -->
@@ -59,7 +68,54 @@ const close = getSvgMarkup('x');
         </nav>
 
         <div class="website-navbar__right">
-            <a {...cta} href={`mailto:${EMAIL}`}>{dict['nav.join'].format()}</a>
+            <div class="locale-menu">
+                <button
+                    type="button"
+                    {...localeTrigger}
+                    commandfor="locale-menu"
+                    command="toggle-popover"
+                    interestfor="locale-menu"
+                    aria-controls="locale-menu"
+                    aria-expanded="false"
+                    aria-label={dict['nav.language'].format()}
+                    data-nav-trigger
+                    style="anchor-name: --nav-locale;"
+                >
+                    <svg
+                        class="locale-icon"
+                        aria-hidden="true"
+                        viewBox={globe.viewBox}
+                        fill="none"
+                        set:html={globe.inner}
+                    />
+                </button>
+
+                <nav
+                    id="locale-menu"
+                    class="locale-menu__panel"
+                    popover="auto"
+                    data-theme="light"
+                    aria-label={dict['nav.language'].format()}
+                >
+                    <ul class="locale-list">
+                        {locales.map((option) => (
+                            <li>
+                                <a
+                                    href={localizePath(currentPath, option.code)}
+                                    hreflang={option.code}
+                                    lang={option.code}
+                                    class="nav-link locale-link"
+                                    data-locale-link
+                                    aria-current={locale === option.code ? 'page' : undefined}
+                                >
+                                    {option.name}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </div>
+
             <button
                 type="button"
                 class={`${triggerClass} website-navbar__trigger`}
@@ -122,6 +178,25 @@ const close = getSvgMarkup('x');
                 </a>
             ))}
         </nav>
+
+        <div class="mobile-nav__locale">
+            <ul class="locale-list">
+                {locales.map((option) => (
+                    <li>
+                        <a
+                            href={localizePath(currentPath, option.code)}
+                            hreflang={option.code}
+                            lang={option.code}
+                            class="nav-link locale-link"
+                            data-locale-link
+                            aria-current={locale === option.code ? 'page' : undefined}
+                        >
+                            {option.name}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
 
         <div class="mobile-nav__foot">
             <a
@@ -233,6 +308,68 @@ bindNav(document.getElementById('navbar'));
     display: none;
 }
 
+.locale-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.locale-icon {
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+}
+
+.locale-icon :global([stroke-width]) {
+    stroke-width: calc(var(--space-unit) * 3 / 4);
+}
+
+.locale-menu__panel {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    position-anchor: --nav-locale;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+    min-inline-size: calc(48 * var(--space-unit));
+    padding: var(--nav-popover-padding, var(--space-2));
+    background: var(--surface-elevated);
+    border: var(--border-width) solid var(--website-border-subtle);
+    border-radius: var(--nav-popover-radius, var(--radius-sm));
+    box-shadow: var(--shadow-md);
+    color: var(--text-primary);
+    text-align: start;
+}
+
+@supports not (anchor-name: --a) {
+    .locale-menu__panel {
+        inset-block-start: var(--website-navbar-height);
+        inset-inline-end: var(--space-8);
+    }
+}
+
+.locale-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.locale-link {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    justify-content: flex-start;
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+    border-radius: var(--nav-popover-radius, var(--radius-sm));
+}
+
+.locale-link[aria-current='page'] {
+    background: var(--surface-hover);
+}
+
 .nav-trigger-icon {
     inline-size: var(--icon-size);
     block-size: var(--icon-size);
@@ -336,6 +473,22 @@ bindNav(document.getElementById('navbar'));
     flex-direction: column;
 }
 
+.mobile-nav__locale {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
+    border-block-start: var(--border-width) solid var(--border-on-card-hairline);
+}
+
+.mobile-nav__locale .locale-list {
+    flex-direction: row;
+    gap: var(--space-4);
+}
+
+.mobile-nav__locale .locale-link {
+    inline-size: auto;
+    padding-inline: 0;
+}
+
 .mobile-nav__row {
     display: flex;
     align-items: center;
@@ -372,7 +525,7 @@ bindNav(document.getElementById('navbar'));
     }
 
     .website-navbar__center,
-    .website-navbar__right .button {
+    .locale-menu {
         display: none;
     }
 

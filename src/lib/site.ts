@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://hussard.group';
-export const SINSTRY_URL = 'https://sinstry.com';
+export const HUSSARD_AI_URL = 'https://ai.hussard.group';
+export const HUSSARD_MANUFACTURING_URL = 'https://manufacturing.hussard.group';
 export const EMAIL = 'hussard.group@proton.me';
 
 export const LOCALES = ['en', 'fr'] as const;

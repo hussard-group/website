@@ -1,0 +1,77 @@
+---
+import { buttonAttrs } from '@hussard-group/design/button/recipe';
+
+interface Props {
+    id: string;
+    theme: 'light' | 'sub-light';
+    eyebrow: string;
+    title: string;
+    bodies: readonly string[];
+    action: string;
+    href: string;
+}
+
+const { id, theme, eyebrow, title, bodies, action, href } = Astro.props;
+---
+
+<!-- responsive-shell: page-level composition owns viewport topology -->
+<section id={id} class="website-section company" data-theme={theme}>
+    <div class="website-section-content content-width-feature">
+        <div class="company-layout">
+            <header class="company-header fade">
+                <span class="typo-eyebrow">{eyebrow}</span>
+                <h2 class="typo-display-section">{title}</h2>
+            </header>
+
+            <div class="company-body fade">
+                {bodies.map((body) => <p class="typo-body-lg">{body}</p>)}
+                <a {...buttonAttrs({ variant: 'outline' })} href={href} rel="noopener">
+                    {action}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.company-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--grid-gap);
+    align-items: start;
+}
+
+.company-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.company-header h2,
+.company-body p {
+    margin: 0;
+}
+
+.company-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--website-associated-gap);
+}
+
+.company-body p {
+    max-inline-size: var(--measure-line-website);
+    color: var(--text-secondary);
+}
+
+.company-body p:first-child {
+    color: var(--text-primary);
+}
+
+@media (--max-lg) {
+    .company-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--website-section-gap-md);
+    }
+}
+</style>

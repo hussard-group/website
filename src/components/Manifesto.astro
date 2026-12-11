@@ -1,0 +1,125 @@
+---
+import { messages } from '../lib/content';
+import { DEFAULT_LOCALE, type Locale } from '../lib/site';
+
+interface Props {
+    locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const dict = messages(locale);
+const movements = [
+    {
+        title: dict['home.manifesto.law.title'].format(),
+        body1: dict['home.manifesto.law.body1'].format(),
+        body2: dict['home.manifesto.law.body2'].format(),
+    },
+    {
+        title: dict['home.manifesto.first.title'].format(),
+        body1: dict['home.manifesto.first.body1'].format(),
+        body2: dict['home.manifesto.first.body2'].format(),
+    },
+    {
+        title: dict['home.manifesto.fire.title'].format(),
+        body1: dict['home.manifesto.fire.body1'].format(),
+        body2: dict['home.manifesto.fire.body2'].format(),
+    },
+    {
+        title: dict['home.manifesto.trace.title'].format(),
+        body1: dict['home.manifesto.trace.body1'].format(),
+        body2: dict['home.manifesto.trace.body2'].format(),
+    },
+];
+---
+
+<!-- responsive-shell: page-level composition owns viewport topology -->
+<section id="vision" class="website-section manifesto" data-theme="light">
+    <div class="website-section-content content-width-feature">
+        <div class="manifesto-layout">
+            <aside class="manifesto-aside fade">
+                <span class="typo-eyebrow">{dict['home.manifesto.eyebrow'].format()}</span>
+                <p class="typo-display-section manifesto-lede">
+                    {dict['home.manifesto.lede'].format()}
+                </p>
+            </aside>
+
+            <div class="manifesto-body">
+                {movements.map((movement) => (
+                    <article class="manifesto-movement fade">
+                        <h2 class="typo-h2">{movement.title}</h2>
+                        <div class="manifesto-copy">
+                            <p class="typo-body-lg">{movement.body1}</p>
+                            <p class="typo-body">{movement.body2}</p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.manifesto-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--grid-gap);
+    align-items: start;
+}
+
+.manifesto-aside {
+    position: sticky;
+    inset-block-start: var(--website-sticky-top);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.manifesto-lede {
+    margin: 0;
+    max-inline-size: var(--measure-line-narrow);
+    color: var(--text-primary);
+}
+
+.manifesto-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--website-section-gap-lg);
+}
+
+.manifesto-movement {
+    display: flex;
+    flex-direction: column;
+    gap: var(--website-associated-gap);
+}
+
+.manifesto-movement > * {
+    margin: 0;
+}
+
+.manifesto-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--website-associated-gap);
+}
+
+.manifesto-copy p {
+    margin: 0;
+    max-inline-size: var(--measure-line-website);
+    color: var(--text-secondary);
+}
+
+.manifesto-copy p:first-child {
+    color: var(--text-primary);
+}
+
+@media (--max-lg) {
+    .manifesto-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--website-section-gap-md);
+    }
+
+    .manifesto-aside {
+        position: static;
+    }
+}
+</style>

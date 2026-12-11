@@ -10,7 +10,6 @@ import {
     type SchemaNode,
     type SitemapEntry,
     serialize,
-    video,
     webpage,
     website,
 } from '@hussard-group/shared-ts/seo';
@@ -20,16 +19,17 @@ import { messages, sectionKeys, UPDATED } from '../lib/content';
 import {
     DEFAULT_LOCALE,
     EMAIL,
+    HUSSARD_AI_URL,
+    HUSSARD_MANUFACTURING_URL,
     LOCALES,
     type Locale,
     localizePath,
-    SINSTRY_URL,
     SITE_URL,
 } from '../lib/site';
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const SINSTRY_ORG_ID = `${SINSTRY_URL}/#organization`;
+export const HUSSARD_AI_ORG_ID = `${HUSSARD_AI_URL}/#organization`;
 
 export const OG_IMAGE = `${SITE_URL}/assets/horse.webp`;
 export const OG_IMAGE_WIDTH = 3840;
@@ -42,7 +42,6 @@ export interface PageGraphInput {
     readonly locale: Locale;
     readonly pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | undefined;
     readonly breadcrumbs?: readonly BreadcrumbEntry[] | undefined;
-    readonly hasHeroVideo?: boolean | undefined;
     readonly dateModified?: string | undefined;
 }
 
@@ -74,7 +73,7 @@ export function buildPageSchema(input: PageGraphInput): string {
                 'Computer Vision',
                 'Physical Perception',
             ],
-            subIds: [SINSTRY_ORG_ID],
+            subIds: [HUSSARD_AI_ORG_ID],
         }),
         website({
             id: WEBSITE_ID,
@@ -101,20 +100,6 @@ export function buildPageSchema(input: PageGraphInput): string {
         nodes.push(breadcrumbs(breadcrumbId, input.breadcrumbs));
     }
 
-    if (input.hasHeroVideo) {
-        nodes.push(
-            video({
-                id: `${input.canonicalUrl}#weld-video`,
-                name: 'Hussard Group Industrial Engineering',
-                description: dict['home.group.body'].format(),
-                thumbnailUrl: `${SITE_URL}/assets/rocket.webp`,
-                contentUrl: `${SITE_URL}/assets/weld.mp4`,
-                uploadDate: UPDATED,
-                publisherId: ORG_ID,
-            }),
-        );
-    }
-
     return serialize(graph(nodes));
 }
 
@@ -126,7 +111,6 @@ interface RouteDefinition {
         readonly title: string;
         readonly description: string;
         readonly markdown: string;
-        readonly hasVideo?: boolean | undefined;
     };
 }
 
@@ -137,7 +121,11 @@ const ROUTES: readonly RouteDefinition[] = [
             'src/pages/[...locale]/index.astro',
             'src/lib/content.ts',
             'src/components/Hero.astro',
-            'src/components/Group.astro',
+            'src/components/Manifesto.astro',
+            'src/components/Definition.astro',
+            'src/components/Enemy.astro',
+            'src/components/Company.astro',
+            'src/components/Cta.astro',
         ],
         section: 'Overview',
         pageContent: (locale) => {
@@ -147,21 +135,73 @@ const ROUTES: readonly RouteDefinition[] = [
             const markdown = [
                 `# ${d['home.hero.title'].format()}`,
                 '',
-                d['home.hero.subtitle'].format(),
+                `## ${d['home.manifesto.eyebrow'].format()}`,
                 '',
-                d['home.scene.text'].format(),
+                d['home.manifesto.law.body1'].format(),
                 '',
-                `## ${d['home.group.title'].format()}`,
+                d['home.manifesto.law.body2'].format(),
                 '',
-                d['home.group.body'].format(),
+                d['home.manifesto.first.body1'].format(),
                 '',
-                `### ${d['home.group.subsidiary.name'].format()} - ${d['home.group.subsidiary.role'].format()}`,
+                d['home.manifesto.first.body2'].format(),
                 '',
-                d['home.group.subsidiary.description'].format(),
+                d['home.manifesto.fire.body1'].format(),
                 '',
-                `- [${d['home.group.subsidiary.action'].format()}](${SINSTRY_URL})`,
+                d['home.manifesto.fire.body2'].format(),
+                '',
+                d['home.manifesto.trace.body1'].format(),
+                '',
+                d['home.manifesto.trace.body2'].format(),
+                '',
+                `## ${d['home.definition.eyebrow'].format()}`,
+                '',
+                d['nav.home'].format(),
+                '',
+                `### ${d['home.definition.rider.title'].format()}`,
+                '',
+                d['home.definition.rider.body'].format(),
+                '',
+                `### ${d['home.definition.writer.title'].format()}`,
+                '',
+                d['home.definition.writer.body'].format(),
+                '',
+                `### ${d['home.definition.engineer.title'].format()}`,
+                '',
+                d['home.definition.engineer.body'].format(),
+                '',
+                `## ${d['home.enemy.title'].format()}`,
+                '',
+                d['home.enemy.body1'].format(),
+                '',
+                d['home.enemy.body2'].format(),
+                '',
+                d['home.enemy.body3'].format(),
+                '',
+                d['home.enemy.body4'].format(),
+                '',
+                d['home.enemy.body5'].format(),
+                '',
+                `## ${d['home.ai.title'].format()}`,
+                '',
+                d['home.ai.body1'].format(),
+                '',
+                d['home.ai.body2'].format(),
+                '',
+                `- [${d['home.ai.action'].format()}](${HUSSARD_AI_URL})`,
+                '',
+                `## ${d['home.manufacturing.title'].format()}`,
+                '',
+                d['home.manufacturing.body1'].format(),
+                '',
+                d['home.manufacturing.body2'].format(),
+                '',
+                `- [${d['home.manufacturing.action'].format()}](${HUSSARD_MANUFACTURING_URL})`,
+                '',
+                `## ${d['home.cta.title'].format()}`,
+                '',
+                `- [${d['home.cta.action'].format()}](mailto:${EMAIL})`,
             ].join('\n');
-            return { title, description, markdown, hasVideo: true };
+            return { title, description, markdown };
         },
     },
     {
@@ -268,19 +308,6 @@ export function buildEmitPlan(cwd: string): EmitPlan {
                 loc,
                 lastmod,
                 alternates: altLinks,
-                ...(content.hasVideo
-                    ? {
-                          videos: [
-                              {
-                                  thumbnailLoc: `${SITE_URL}/assets/rocket.webp`,
-                                  title: content.title,
-                                  description: content.description,
-                                  contentLoc: `${SITE_URL}/assets/weld.mp4`,
-                                  publicationDate: UPDATED,
-                              },
-                          ],
-                      }
-                    : {}),
             });
 
             llmsPages.push({
@@ -339,7 +366,10 @@ export function buildEmitPlan(cwd: string): EmitPlan {
         llms: {
             name: 'Hussard Group',
             summary: enDict['site.description'].format(),
-            details: [`Headquarters: Paris, France`, `Subsidiaries: [SINSTRY](${SINSTRY_URL})`],
+            details: [
+                `Headquarters: Paris, France`,
+                `Subsidiaries: [Hussard AI](${HUSSARD_AI_URL}), [Hussard Manufacturing](${HUSSARD_MANUFACTURING_URL})`,
+            ],
             pages: llmsPages,
         },
         feed,

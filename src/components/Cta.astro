@@ -11,12 +11,19 @@ const { locale = DEFAULT_LOCALE } = Astro.props;
 const dict = messages(locale);
 ---
 
-<section class="website-section website-cta-section" data-theme="light">
+<section
+    id="join"
+    class="website-section website-cta-section"
+    data-theme="light"
+    aria-labelledby="join-title"
+>
     <div class="website-container website-cta-center">
-        <header class="website-section-header fade">
-            <h2 class="typo-h3">{dict['home.cta.title'].format()}</h2>
+        <header class="website-section-header" data-title-role="display-section">
+            <h2 id="join-title" class="typo-display-section">
+                {dict['home.cta.title'].format()}
+            </h2>
         </header>
-        <div class="website-cta-buttons fade" style="transition-delay: var(--duration-indicator);">
+        <div class="website-cta-buttons website-cta-buttons--wide">
             <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href={`mailto:${EMAIL}`}>
                 {dict['home.cta.action'].format()}
             </a>

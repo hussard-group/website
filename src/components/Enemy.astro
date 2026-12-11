@@ -1,0 +1,76 @@
+---
+import { messages } from '../lib/content';
+import { DEFAULT_LOCALE, type Locale } from '../lib/site';
+
+interface Props {
+    locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const dict = messages(locale);
+const bodies = [
+    dict['home.enemy.body1'].format(),
+    dict['home.enemy.body2'].format(),
+    dict['home.enemy.body3'].format(),
+    dict['home.enemy.body4'].format(),
+    dict['home.enemy.body5'].format(),
+];
+---
+
+<!-- responsive-shell: page-level composition owns viewport topology -->
+<section id="enemy" class="website-section enemy" data-theme="light">
+    <div class="website-section-content content-width-feature">
+        <div class="enemy-layout">
+            <header class="enemy-header fade">
+                <span class="typo-eyebrow">{dict['home.enemy.eyebrow'].format()}</span>
+                <h2 class="typo-display-section">{dict['home.enemy.title'].format()}</h2>
+            </header>
+
+            <div class="enemy-body">
+                {bodies.map((body) => <p class="typo-body-lg">{body}</p>)}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.enemy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--grid-gap);
+    align-items: start;
+}
+
+.enemy-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.enemy-header h2,
+.enemy-body p {
+    margin: 0;
+}
+
+.enemy-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--website-associated-gap);
+}
+
+.enemy-body p {
+    max-inline-size: var(--measure-line-website);
+    color: var(--text-secondary);
+}
+
+.enemy-body p:first-child {
+    color: var(--text-primary);
+}
+
+@media (--max-lg) {
+    .enemy-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--website-section-gap-md);
+    }
+}
+</style>

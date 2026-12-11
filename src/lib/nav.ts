@@ -63,6 +63,25 @@ export function bindNav(header: HTMLElement | null): () => void {
     const trigger = header.querySelector<HTMLElement>('[aria-controls="mobile-nav"]');
     const cleanups: (() => void)[] = [];
 
+    const suffix = `${window.location.search}${window.location.hash}`;
+    if (suffix) {
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-locale-link]')) {
+            const href = link.getAttribute('href');
+            if (href && !href.includes('?')) link.setAttribute('href', `${href}${suffix}`);
+        }
+    }
+
+    const panel = document.getElementById('locale-menu');
+    const panelTrigger = header.querySelector<HTMLElement>('[aria-controls="locale-menu"]');
+    if (panel && panelTrigger) {
+        const syncPanel = () =>
+            panelTrigger.setAttribute('aria-expanded', String(panel.matches(':popover-open')));
+
+        panel.addEventListener('toggle', syncPanel);
+        cleanups.push(() => panel.removeEventListener('toggle', syncPanel));
+        syncPanel();
+    }
+
     if (dialog instanceof HTMLDialogElement) {
         const sync = () => trigger?.setAttribute('aria-expanded', String(dialog.open));
         const close = () => dialog.close();

@@ -1,6 +1,7 @@
 ---
+import { buttonAttrs } from '@hussard-group/design/button/recipe';
 import { messages } from '../lib/content';
-import { DEFAULT_LOCALE, type Locale } from '../lib/site';
+import { DEFAULT_LOCALE, EMAIL, type Locale } from '../lib/site';
 
 interface Props {
     locale?: Locale;
@@ -29,6 +30,18 @@ const dict = messages(locale);
         <header class="website-section-header" data-title-role="display-hero">
             <span class="typo-eyebrow">{dict['home.hero.eyebrow'].format()}</span>
             <h1 class="typo-display-hero">{dict['home.hero.title'].format()}</h1>
+            <div class="website-cta-buttons website-cta-buttons--wide">
+                <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href={`mailto:${EMAIL}`}>
+                    {dict['home.hero.action'].format()}
+                </a>
+            </div>
         </header>
     </div>
 </section>
+
+<style>
+/* Longer headline than the shared hero: 25 characters per line keeps it on two lines. */
+.website-hero {
+    --website-hero-title-measure: calc(25 * var(--measure-char));
+}
+</style>
