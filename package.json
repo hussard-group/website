@@ -14,19 +14,20 @@
         "preview": "astro preview",
         "astro": "astro",
         "check:tokens": "check-tokens",
-        "lint": "biome check . && bun run check:tokens && bun run check:brand && bun run audit:architecture",
+        "lint": "biome check . && bun run check:tokens && bun run check:brand && bun run audit:architecture && bun run audit:mobile",
         "format": "biome check --write .",
         "test": "bun test tests",
         "generate:icons": "bun node_modules/@hussard-group/design/bin/app-icons.ts .",
         "generate:brand": "bun node_modules/@hussard-group/design/bin/brand.ts group public --pwa --bleed --logo=ink",
         "check:brand": "bun node_modules/@hussard-group/design/bin/brand.ts group public --pwa --bleed --logo=ink --check",
         "audit:architecture": "bun node_modules/@hussard-group/design/scripts/audit/architecture.ts .",
+        "audit:mobile": "bun node_modules/@hussard-group/design/scripts/audit/mobile-app.ts .",
         "predev": "bun run generate:brand",
         "prebuild": "bun run generate:icons && bun run generate:brand",
         "check": "bun run generate:icons && bun run check:brand"
     },
     "dependencies": {
-        "@hussard-group/design": "^7.7.1",
+        "@hussard-group/design": "^7.8.1",
         "@hussard-group/shared-ts": "^2.0.3",
         "astro": "^7.4.14"
     },
