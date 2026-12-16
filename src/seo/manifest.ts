@@ -16,6 +16,7 @@ import {
 import type { EmitPlan, MarkdownArtifact } from '@hussard-group/shared-ts/seo/build';
 import { gitLastModified } from '@hussard-group/shared-ts/seo/build';
 import { messages, sectionKeys, UPDATED } from '../lib/content';
+import { imageUrl, responsiveImage, widthsOf } from '../lib/media';
 import {
     DEFAULT_LOCALE,
     EMAIL,
@@ -31,9 +32,19 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const HUSSARD_AI_ORG_ID = `${HUSSARD_AI_URL}/#organization`;
 
-export const OG_IMAGE = `${SITE_URL}/assets/horse.webp`;
-export const OG_IMAGE_WIDTH = 3840;
-export const OG_IMAGE_HEIGHT = 2160;
+/* Open Graph consumers fetch a single raster: the nearest generated variant
+   to the 1200px reference width, content-addressed on the media CDN. */
+const ogSource = responsiveImage('/assets/images/horse.webp');
+if (!ogSource) throw new Error('og image missing from media manifest');
+
+const ogWidths = widthsOf('/assets/images/horse.webp');
+if (!ogWidths) throw new Error('og image missing from media manifest');
+const ogWidth = ogWidths.reduce((best, value) =>
+    Math.abs(value - 1200) < Math.abs(best - 1200) ? value : best,
+);
+export const OG_IMAGE = imageUrl('/assets/images/horse.webp', 1200);
+export const OG_IMAGE_WIDTH = ogWidth;
+export const OG_IMAGE_HEIGHT = Math.round((ogSource.height * ogWidth) / ogSource.width);
 
 export interface PageGraphInput {
     readonly canonicalUrl: string;

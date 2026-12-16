@@ -3,6 +3,6 @@
     "extends": ["@hussard-group/shared-ts/configs/astro"],
     "plugins": ["./node_modules/@hussard-group/design/artifacts/plugins/spacing.grit"],
     "files": {
-        "includes": ["**", "!public/favicon.svg", "!public/logo.svg"]
+        "includes": ["**", "!src/generated", "!public/favicon.svg", "!public/logo.svg"]
     }
 }

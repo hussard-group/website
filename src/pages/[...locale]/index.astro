@@ -7,6 +7,7 @@ import Hero from '../../components/Hero.astro';
 import Manifesto from '../../components/Manifesto.astro';
 import Layout from '../../layouts/Layout.astro';
 import { messages } from '../../lib/content';
+import { responsiveImage } from '../../lib/media';
 import {
     HUSSARD_AI_URL,
     HUSSARD_MANUFACTURING_URL,
@@ -19,6 +20,9 @@ export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props;
 const dict = messages(locale);
+
+const hero = responsiveImage('/assets/images/horse.webp');
+if (!hero) throw new Error('hero image missing from media manifest');
 ---
 
 <Layout
@@ -26,7 +30,7 @@ const dict = messages(locale);
     title={dict['site.title'].format()}
     description={dict['site.description'].format()}
     headerTheme="dark"
-    preloadImage="/assets/horse.webp"
+    preloadImage={{ srcset: hero.avifSrcset, sizes: '100vw', type: 'image/avif' }}
     breadcrumbs={[
         { name: dict['nav.home'].format(), url: `${SITE_URL}${localizePath('/', locale)}` },
     ]}

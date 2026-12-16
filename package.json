@@ -11,6 +11,7 @@
         "dev": "astro dev",
         "build": "astro build",
         "postbuild": "bun node_modules/@hussard-group/design/scripts/font-preload.ts dist && bun scripts/emit-seo.ts dist",
+        "sync:media": "bun scripts/sync-media.ts",
         "preview": "astro preview",
         "astro": "astro",
         "check:tokens": "check-tokens",
@@ -28,7 +29,7 @@
     },
     "dependencies": {
         "@hussard-group/design": "^7.8.5",
-        "@hussard-group/shared-ts": "^2.0.5",
+        "@hussard-group/shared-ts": "^2.1.0",
         "astro": "^7.4.14",
         "svelte": "^5.60.0"
     },
