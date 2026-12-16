@@ -36,7 +36,7 @@ const movements = [
 <section id="vision" class="website-section manifesto" data-theme="light">
     <div class="website-section-content content-width-feature">
         <div class="manifesto-layout">
-            <aside class="manifesto-aside fade">
+            <aside class="manifesto-aside website-reveal">
                 <span class="typo-eyebrow">{dict['home.manifesto.eyebrow'].format()}</span>
                 <p class="typo-display-section manifesto-lede">
                     {dict['home.manifesto.lede'].format()}
@@ -45,7 +45,7 @@ const movements = [
 
             <div class="manifesto-body">
                 {movements.map((movement) => (
-                    <article class="manifesto-movement fade">
+                    <article class="manifesto-movement website-reveal">
                         <h2 class="typo-h2">{movement.title}</h2>
                         <div class="manifesto-copy">
                             <p class="typo-body-lg">{movement.body1}</p>

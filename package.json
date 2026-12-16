@@ -29,9 +29,11 @@
     "dependencies": {
         "@hussard-group/design": "^7.8.4",
         "@hussard-group/shared-ts": "^2.0.3",
-        "astro": "^7.4.14"
+        "astro": "^7.4.14",
+        "svelte": "^5.60.0"
     },
     "devDependencies": {
+        "@astrojs/svelte": "9.1.6",
         "@biomejs/biome": "2.6.9",
         "sharp": "^0.35.6"
     },

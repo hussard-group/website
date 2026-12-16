@@ -1,3 +1,4 @@
+import svelte from '@astrojs/svelte';
 import { designSource } from '@hussard-group/design/dev-resolve';
 import { createAstroHierarchyConfig } from '@hussard-group/design/vite';
 import { sharedSource } from '@hussard-group/shared-ts/dev-resolve';
@@ -7,6 +8,7 @@ const hierarchy = createAstroHierarchyConfig();
 
 export default defineConfig({
     site: 'https://hussard.group',
+    integrations: [svelte()],
     output: 'static',
     compressHTML: true,
     trailingSlash: 'never',

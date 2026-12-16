@@ -30,7 +30,7 @@ const entries = [
 <!-- responsive-shell: page-level composition owns viewport topology -->
 <section id="name" class="website-section" data-theme="sub-light">
     <div class="website-section-content content-width-feature">
-        <header class="website-section-header fade">
+        <header class="website-section-header website-reveal">
             <div class="definition-heading">
                 <span class="typo-eyebrow">{dict['home.definition.eyebrow'].format()}</span>
                 <h2 class="typo-display-section definition-word">{dict['nav.home'].format()}</h2>
@@ -39,7 +39,7 @@ const entries = [
 
         <ol class="definition-list">
             {entries.map((entry) => (
-                <li class="definition-entry fade">
+                <li class="definition-entry website-reveal">
                     <span class="typo-overline">{entry.era}</span>
                     <h3 class="typo-h3">{entry.title}</h3>
                     <p class="typo-body">{entry.body}</p>

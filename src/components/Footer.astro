@@ -18,10 +18,7 @@ const dict = messages(locale);
 ---
 
 <footer class="website-footer">
-    <div
-        class="container bottom"
-        style="padding-inline: min(var(--space-28), var(--container-padding-x));"
-    >
+    <div class="container bottom">
         <p class="typo-caption">{dict['footer.copyright'].format({ year: YEAR })}</p>
         <nav class="legal">
             <a href={`mailto:${EMAIL}`}>{dict['footer.contact'].format()}</a>

@@ -1,10 +1,9 @@
 ---
-import { iconButtonAttrs } from '@hussard-group/design/button/recipe';
+import { buttonAttrs } from '@hussard-group/design/button/recipe';
+import { Navbar as DesignNavbar } from '@hussard-group/design/ui/Navbar';
 import { messages } from '../lib/content';
-import { getSvgMarkup } from '../lib/icons';
-import { DEFAULT_LOCALE, type Locale, localizePath } from '../lib/site';
+import { DEFAULT_LOCALE, EMAIL, type Locale, localizePath } from '../lib/site';
 import BrandMark from './BrandMark.astro';
-import MobileNav from './MobileNav.astro';
 
 interface Props {
     locale?: Locale;
@@ -15,7 +14,7 @@ const { locale = DEFAULT_LOCALE, headerTheme = 'light' } = Astro.props;
 const dict = messages(locale);
 const home = localizePath('/', locale);
 const currentPath = Astro.url.pathname;
-const locales = [
+const localeOptions = [
     { code: 'en', name: 'English' },
     { code: 'fr', name: 'Français' },
 ] as const;
@@ -23,143 +22,46 @@ const links = [
     {
         label: dict['nav.subsidiary'].format(),
         href: `${home}#ai`,
-        external: false,
     },
     {
         label: dict['nav.manufacturing'].format(),
         href: `${home}#manufacturing`,
-        external: false,
     },
 ];
-const trigger = iconButtonAttrs({ variant: 'surface', size: 'md' });
-const { class: triggerClass, ...triggerAttrs } = trigger;
-const localeTrigger = iconButtonAttrs({ variant: 'chrome' });
-const menu = getSvgMarkup('menu');
-const globe = getSvgMarkup('world');
+const locales = localeOptions.map((option) => ({
+    label: option.name,
+    href: localizePath(currentPath, option.code),
+    lang: option.code,
+    hreflang: option.code,
+    current: locale === option.code,
+}));
+const action = buttonAttrs({ variant: 'solid', tone: 'accent', fullWidth: true });
 ---
 
-<!-- responsive-shell: page-level composition owns viewport topology -->
-<header
-    class="website-navbar"
-    id="navbar"
-    data-navbar
-    data-at-top="true"
-    data-scrolled="false"
-    data-hidden="false"
-    data-theme={headerTheme}
-    data-theme-top={headerTheme}
->
-    <div class="website-navbar__inner">
-        <a class="website-navbar__home" href={home} aria-label={dict['nav.homeLabel'].format()}>
-            <BrandMark class="nav-brand" />
-        </a>
-
-        <nav class="website-navbar__center" aria-label={dict['nav.primary'].format()}>
-            {links.map((link) => (
-                <a
-                    href={link.href}
-                    class="nav-link"
-                    data-variant="chrome"
-                    rel={link.external ? 'noopener' : undefined}
-                >
-                    {link.label}
-                </a>
-            ))}
-        </nav>
-
-        <div class="website-navbar__right">
-            <div class="locale-menu">
-                <!-- drift-ok: Astro button using iconButtonAttrs recipe -->
-                <button
-                    type="button"
-                    {...localeTrigger}
-                    commandfor="locale-menu"
-                    command="toggle-popover"
-                    interestfor="locale-menu"
-                    aria-controls="locale-menu"
-                    aria-expanded="false"
-                    aria-label={dict['nav.language'].format()}
-                    data-nav-trigger
-                    style="anchor-name: --nav-locale;"
-                >
-                    <svg
-                        class="locale-icon"
-                        aria-hidden="true"
-                        viewBox={globe.viewBox}
-                        fill="none"
-                        set:html={globe.inner}
-                    />
-                </button>
-
-                <nav
-                    id="locale-menu"
-                    class="locale-menu__panel"
-                    popover="auto"
-                    data-theme="light"
-                    aria-label={dict['nav.language'].format()}
-                >
-                    <ul class="locale-list">
-                        {locales.map((option) => (
-                            <li>
-                                <a
-                                    href={localizePath(currentPath, option.code)}
-                                    hreflang={option.code}
-                                    lang={option.code}
-                                    class="nav-link locale-link"
-                                    data-locale-link
-                                    aria-current={locale === option.code ? 'page' : undefined}
-                                >
-                                    {option.name}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-            </div>
-
-            <!-- drift-ok: Astro button using iconButtonAttrs recipe -->
-            <button
-                type="button"
-                class={`${triggerClass} website-navbar__trigger`}
-                {...triggerAttrs}
-                commandfor="mobile-nav"
-                command="show-modal"
-                aria-controls="mobile-nav"
-                aria-expanded="false"
-                aria-label={dict['nav.open'].format()}
-            >
-                <svg
-                    class="nav-trigger-icon"
-                    aria-hidden="true"
-                    viewBox={menu.viewBox}
-                    fill="none"
-                    set:html={menu.inner}
-                />
-            </button>
-        </div>
-    </div>
-</header>
-
-<MobileNav
-    {home}
-    {currentPath}
-    {locale}
+<DesignNavbar
     {links}
+    homeHref={home}
+    homeLabel={dict['nav.homeLabel'].format()}
+    {headerTheme}
+    navLabel={dict['nav.primary'].format()}
+    dialogLabel={dict['nav.mobile'].format()}
+    menuLabel={dict['nav.open'].format()}
+    closeLabel={dict['nav.close'].format()}
+    localeLabel={dict['nav.language'].format()}
     {locales}
-    localize={(p, c) => localizePath(p, c as Locale)}
-    labels={{
-        mobile: dict['nav.mobile'].format(),
-        homeLabel: dict['nav.homeLabel'].format(),
-        close: dict['nav.close'].format(),
-        primary: dict['nav.primary'].format(),
-        join: dict['nav.join'].format(),
-    }}
-/>
+>
+    <Fragment slot="brand">
+        <BrandMark class="nav-brand" />
+    </Fragment>
+    <Fragment slot="mobileActions">
+        <a {...action} href={`mailto:${EMAIL}`}>{dict['nav.join'].format()}</a>
+    </Fragment>
+</DesignNavbar>
 
 <script>
-import { bindNav } from '../lib/nav';
+import { initNav } from '@hussard-group/design/website/navbar';
 
-bindNav(document.getElementById('navbar'));
+initNav();
 </script>
 
 <style>
@@ -167,78 +69,5 @@ bindNav(document.getElementById('navbar'));
     display: block;
     block-size: calc(var(--website-navbar-logo-height) * 4 / 3);
     inline-size: auto;
-}
-
-.locale-menu {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.locale-icon {
-    inline-size: var(--icon-size);
-    block-size: var(--icon-size);
-}
-
-.locale-icon :global([stroke-width]) {
-    stroke-width: calc(var(--space-unit) * 3 / 4);
-}
-
-.locale-menu__panel {
-    position: fixed;
-    inset: auto;
-    margin: 0;
-    position-anchor: --nav-locale;
-    position-area: block-end span-inline-end;
-    position-try-fallbacks: flip-block, flip-inline;
-    min-inline-size: calc(48 * var(--space-unit));
-    padding: var(--nav-popover-padding, var(--space-2));
-    background: var(--surface-elevated);
-    border: var(--border-width) solid var(--website-border-subtle);
-    border-radius: var(--nav-popover-radius, var(--radius-sm));
-    box-shadow: var(--shadow-md);
-    color: var(--text-primary);
-    text-align: start;
-}
-
-@supports not (anchor-name: --a) {
-    .locale-menu__panel {
-        inset-block-start: var(--website-navbar-height);
-        inset-inline-end: var(--space-8);
-    }
-}
-
-:global(.locale-list) {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-:global(.locale-link) {
-    display: flex;
-    align-items: center;
-    inline-size: 100%;
-    justify-content: flex-start;
-    padding-block: var(--space-3);
-    padding-inline: var(--space-4);
-    border-radius: var(--nav-popover-radius, var(--radius-sm));
-}
-
-:global(.locale-link[aria-current='page']) {
-    background: var(--surface-hover);
-}
-
-:global(.nav-trigger-icon) {
-    inline-size: var(--icon-size);
-    block-size: var(--icon-size);
-}
-
-@media (--max-lg) {
-    .locale-menu {
-        display: none;
-    }
 }
 </style>

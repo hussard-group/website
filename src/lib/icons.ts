@@ -4,18 +4,12 @@ import { createRegistry } from '@hussard-group/design/icons/contract';
 import iconCircleQuestionMark from '@hussard-group/design/icons/markup/circle-question-mark';
 import iconContact from '@hussard-group/design/icons/markup/contact';
 import iconImage from '@hussard-group/design/icons/markup/image';
-import iconMenu from '@hussard-group/design/icons/markup/menu';
-import iconWorld from '@hussard-group/design/icons/markup/world';
-import iconX from '@hussard-group/design/icons/markup/x';
 import type { SvgMarkup } from '@hussard-group/design/types';
 
 const CATALOG = {
     'circle-question-mark': iconCircleQuestionMark,
     contact: iconContact,
     image: iconImage,
-    menu: iconMenu,
-    world: iconWorld,
-    x: iconX,
 } satisfies Record<string, SvgMarkup>;
 
 export const activeIcons = createRegistry(CATALOG, async (name) => {

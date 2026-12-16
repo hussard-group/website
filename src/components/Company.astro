@@ -18,12 +18,12 @@ const { id, theme, eyebrow, title, bodies, action, href } = Astro.props;
 <section id={id} class="website-section company" data-theme={theme}>
     <div class="website-section-content content-width-feature">
         <div class="company-layout">
-            <header class="company-header fade">
+            <header class="company-header website-reveal">
                 <span class="typo-eyebrow">{eyebrow}</span>
                 <h2 class="typo-display-section">{title}</h2>
             </header>
 
-            <div class="company-body fade">
+            <div class="company-body website-reveal">
                 {bodies.map((body) => <p class="typo-body-lg">{body}</p>)}
                 <a {...buttonAttrs({ variant: 'outline' })} href={href} rel="noopener">
                     {action}

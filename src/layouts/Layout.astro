@@ -161,24 +161,17 @@ const mobile = mobileHeadMeta({
         <meta name="twitter:image:alt" content={meta.twitter.imageAlt}>
 
         <script type="application/ld+json" set:html={schemaJson} />
-        <script is:inline>
-        document.documentElement.classList.add('js');
-        </script>
         {mobile.speculationHtml && <Fragment set:html={mobile.speculationHtml} />}
     </head>
     <body>
         <BrandSprite />
+        <a class="skip-link" href="#main">Skip to content</a>
         <Navbar locale={locale} headerTheme={headerTheme} />
-        <main class="website-layout__main">
+        <main id="main" class="website-layout__main">
             <slot />
         </main>
         <Footer locale={locale} />
 
-        <script>
-        import { reveal } from '../lib/reveal';
-
-        reveal(document.querySelectorAll('.fade'));
-        </script>
         <script>
         import { governQuality } from '@hussard-group/design/platform';
         import { initPwa } from '@hussard-group/design/pwa';

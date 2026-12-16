@@ -23,7 +23,7 @@ const items = sectionKeys(locale, kind, sections);
                 <p class="typo-body-lg">{dict['legal.updated'].format({ date: UPDATED })}</p>
             )}
         </header>
-        <div class="website-prose legal-prose">
+        <div class="website-prose website-prose--start">
             {items.map((item) => (
                 <section class="website-stack website-stack--associated website-prose-section">
                     <h2 class="typo-h3">{item.title}</h2>
