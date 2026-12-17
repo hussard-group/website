@@ -1,5 +1,5 @@
 ---
-import { buttonAttrs } from '@hussard-group/design/button/recipe';
+import { buttonAttrs, labelClass } from '@hussard-group/design/button/recipe';
 import { messages } from '../lib/content';
 import { responsiveImage } from '../lib/media';
 import { DEFAULT_LOCALE, EMAIL, type Locale } from '../lib/site';
@@ -40,7 +40,7 @@ if (!hero) throw new Error('hero image missing from media manifest');
             <h1 class="typo-display-hero">{dict['home.hero.title'].format()}</h1>
             <div class="website-cta-buttons website-cta-buttons--wide">
                 <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href={`mailto:${EMAIL}`}>
-                    {dict['home.hero.action'].format()}
+                    <span class={labelClass}>{dict['home.hero.action'].format()}</span>
                 </a>
             </div>
         </header>

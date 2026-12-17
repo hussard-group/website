@@ -1,5 +1,5 @@
 ---
-import { buttonAttrs } from '@hussard-group/design/button/recipe';
+import { buttonAttrs, labelClass } from '@hussard-group/design/button/recipe';
 import Layout from '../layouts/Layout.astro';
 import { messages } from '../lib/content';
 
@@ -20,7 +20,7 @@ const dict = messages('en');
                     <p class="typo-body-lg">{dict['notFound.body'].format()}</p>
                 </header>
                 <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href="/">
-                    {dict['notFound.action'].format()}
+                    <span class={labelClass}>{dict['notFound.action'].format()}</span>
                 </a>
             </div>
         </div>

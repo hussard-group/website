@@ -1,5 +1,5 @@
 ---
-import { buttonAttrs } from '@hussard-group/design/button/recipe';
+import { buttonAttrs, labelClass } from '@hussard-group/design/button/recipe';
 
 interface Props {
     id: string;
@@ -26,7 +26,7 @@ const { id, theme, eyebrow, title, bodies, action, href } = Astro.props;
             <div class="company-body website-reveal">
                 {bodies.map((body) => <p class="typo-body-lg">{body}</p>)}
                 <a {...buttonAttrs({ variant: 'outline' })} href={href} rel="noopener">
-                    {action}
+                    <span class={labelClass}>{action}</span>
                 </a>
             </div>
         </div>

@@ -1,5 +1,5 @@
 ---
-import { buttonAttrs } from '@hussard-group/design/button/recipe';
+import { buttonAttrs, labelClass } from '@hussard-group/design/button/recipe';
 import { messages } from '../lib/content';
 import { DEFAULT_LOCALE, EMAIL, type Locale } from '../lib/site';
 
@@ -25,7 +25,7 @@ const dict = messages(locale);
         </header>
         <div class="website-cta-buttons website-cta-buttons--wide">
             <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href={`mailto:${EMAIL}`}>
-                {dict['home.cta.action'].format()}
+                <span class={labelClass}>{dict['home.cta.action'].format()}</span>
             </a>
         </div>
     </div>

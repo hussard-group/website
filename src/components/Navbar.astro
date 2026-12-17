@@ -1,5 +1,5 @@
 ---
-import { buttonAttrs } from '@hussard-group/design/button/recipe';
+import { buttonAttrs, labelClass } from '@hussard-group/design/button/recipe';
 import { Navbar as DesignNavbar } from '@hussard-group/design/ui/Navbar';
 import { messages } from '../lib/content';
 import { DEFAULT_LOCALE, EMAIL, type Locale, localizePath } from '../lib/site';
@@ -54,7 +54,9 @@ const action = buttonAttrs({ variant: 'solid', tone: 'accent', fullWidth: true }
         <BrandMark class="nav-brand" />
     </Fragment>
     <Fragment slot="mobileActions">
-        <a {...action} href={`mailto:${EMAIL}`}>{dict['nav.join'].format()}</a>
+        <a {...action} href={`mailto:${EMAIL}`}
+            ><span class={labelClass}>{dict['nav.join'].format()}</span></a
+        >
     </Fragment>
 </DesignNavbar>
 
