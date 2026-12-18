@@ -5,7 +5,7 @@
     "": {
       "name": "hussard-website",
       "dependencies": {
-        "@hussard-group/design": "^7.8.6",
+        "@hussard-group/design": "^7.8.7",
         "@hussard-group/shared-ts": "^2.1.0",
         "astro": "^7.4.14",
         "svelte": "^5.60.0",
@@ -176,7 +176,7 @@
 
     "@google/model-viewer": ["@google/model-viewer@4.4.0", "", { "dependencies": { "@monogrid/gainmap-js": "^3.1.0", "lit": "^3.2.1" }, "peerDependencies": { "three": "^0.183.0" } }, "sha512-8z1SB5sPlzKoak5mdx/D31brBakPYm3Qi31EfAucHAUrtrHHCbabypkKvSwReYhUpPaxyJ46oT47uWE/hrs1Zw=="],
 
-    "@hussard-group/design": ["@hussard-group/design@7.8.6", "https://npm.pkg.github.com/download/@hussard-group/design/7.8.6/221b75a33f483e7ab76c0bba2a2baf16c8c104f2", { "dependencies": { "@tanstack/svelte-table": "^9.3.2", "esbuild": "^0.28.2", "esm-env": "^1.2.2", "hls.js": "1.7.4", "libphonenumber-js": "^1.13.18", "thumbhash": "^0.1.1" }, "peerDependencies": { "@google/model-viewer": "^4.4.0", "@sveltejs/kit": "^3.4.1", "@tauri-apps/api": "^2.13.0", "@tauri-apps/plugin-haptics": "^2.4.2", "@tauri-apps/plugin-os": "^2.4.0", "@tauri-apps/plugin-process": "^2.4.0", "@tauri-apps/plugin-updater": "^2.14.1", "maplibre-gl": "6.21.0", "svelte": "^5.60.0", "zod": "^4.6.7" }, "bin": { "audit-hierarchy": "bin/audit-hierarchy.js", "audit-ui": "bin/audit-ui.js", "check-tokens": "bin/check-tokens.js", "design-mcp": "bin/design-mcp.js", "design-theme-init": "bin/design-theme-init.js" } }, "sha512-IahmtESSIC0AdwvaK3APDZTiIJJB1jGjoF9fk/W5oFsknLlKyNMD6zBvLqieyiiB4xe1O1xSmCejVqEru9KMDQ=="],
+    "@hussard-group/design": ["@hussard-group/design@7.8.7", "https://npm.pkg.github.com/download/@hussard-group/design/7.8.7/56e82f6c457d42e0fa99aba2f772e84f2f42eabb", { "dependencies": { "@tanstack/svelte-table": "^9.3.2", "esbuild": "^0.28.2", "esm-env": "^1.2.2", "hls.js": "1.7.4", "libphonenumber-js": "^1.13.18", "thumbhash": "^0.1.1" }, "peerDependencies": { "@google/model-viewer": "^4.4.0", "@sveltejs/kit": "^3.4.1", "@tauri-apps/api": "^2.13.0", "@tauri-apps/plugin-haptics": "^2.4.2", "@tauri-apps/plugin-os": "^2.4.0", "@tauri-apps/plugin-process": "^2.4.0", "@tauri-apps/plugin-updater": "^2.14.1", "maplibre-gl": "6.21.0", "svelte": "^5.60.0", "zod": "^4.6.7" }, "bin": { "audit-hierarchy": "bin/audit-hierarchy.js", "audit-ui": "bin/audit-ui.js", "check-tokens": "bin/check-tokens.js", "design-mcp": "bin/design-mcp.js", "design-theme-init": "bin/design-theme-init.js" } }, "sha512-xV4Ey9L0aDCR0/yZ+iYiyHyKZuWSeAGodXRBd58hnrNTKawvI1D8fAD1CXrkYXmdD0gayfrw/iT3GDR0lF2MLw=="],
 
     "@hussard-group/shared-ts": ["@hussard-group/shared-ts@2.1.0", "https://npm.pkg.github.com/download/@hussard-group/shared-ts/2.1.0/3424339fe705865fc3ac537a3091f42a90898eb3", { "dependencies": { "esm-env": "^1.2.2", "openapi-fetch": "^0.17.0", "yaml": "^2.9.1" }, "peerDependencies": { "@tanstack/query-persist-client-core": "^5.108.4", "@tanstack/query-sync-storage-persister": "^5.108.4", "@tanstack/svelte-query": "^6.4.7", "@tauri-apps/api": ">=2.12.5" }, "bin": { "openapi-codegen": "dist/openapi-codegen.mjs" } }, "sha512-jGZKPwOQ9lArX7Kw32l2PupS9QT8S+vqtAAThWvdbX1rRDsG9WcQYU34DdWoPxCFp7JoOy35ChPCIkahijkUfQ=="],
 
