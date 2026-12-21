@@ -7,9 +7,9 @@ import { HUSSARD_AI_URL, SITE_URL } from '../src/lib/site';
 const DIST = resolve(import.meta.dirname, '../dist');
 
 describe('hussard.group built SEO verification', () => {
-    it('passes full structural, protocol, graph, and information-theoretic audit on dist/', () => {
+    it('passes full structural, protocol, graph, and information-theoretic audit on dist/', async () => {
         expect(existsSync(DIST)).toBe(true);
-        const report = auditDist(DIST, {
+        const report = await auditDist(DIST, {
             origin: SITE_URL,
             thresholds: {
                 maxClickDepth: 2,

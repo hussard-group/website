@@ -295,13 +295,16 @@ const ROUTES: readonly RouteDefinition[] = [
 ];
 
 /** Build the complete static SEO emission plan for hussard.group using git commit history. */
-export function buildEmitPlan(cwd: string): EmitPlan {
+export async function buildEmitPlan(cwd: string): Promise<EmitPlan> {
     const sitemapEntries: SitemapEntry[] = [];
     const llmsPages: LlmsPage[] = [];
     const markdownPages: MarkdownArtifact[] = [];
 
-    for (const def of ROUTES) {
-        const lastmod = gitLastModified(cwd, def.sources);
+    const routeEntries = await Promise.all(
+        ROUTES.map(async (def) => [def, await gitLastModified(cwd, def.sources)] as const),
+    );
+
+    for (const [def, lastmod] of routeEntries) {
         const altLinks = alternates({
             origin: SITE_URL,
             path: def.basePath,

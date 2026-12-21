@@ -2,6 +2,7 @@ const CACHE = 'hussard-group-v1';
 const RUNTIME = 'hussard-group-runtime-v1';
 const SHELL = '/';
 const MAX_RUNTIME = 96;
+const STATIC_ASSET_RE = /\.(?:avif|webp|png|svg|css|js|woff2)$/i;
 
 const isHtml = (res) => res.headers.get('content-type')?.includes('text/html') === true;
 
@@ -57,7 +58,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    if (/\.(?:avif|webp|png|svg|css|js|woff2)$/i.test(url.pathname)) {
+    if (STATIC_ASSET_RE.test(url.pathname)) {
         event.respondWith(
             (async () => {
                 const cache = await caches.open(RUNTIME);

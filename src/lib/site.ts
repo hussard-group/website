@@ -12,8 +12,10 @@ export function resolveLocale(param: string | undefined): Locale {
     return param === 'fr' ? 'fr' : 'en';
 }
 
+const FR_PREFIX_RE = /^\/fr(?=\/|$)/;
+
 export function stripLocale(pathname: string): string {
-    const clean = pathname.replace(/^\/fr(?=\/|$)/, '');
+    const clean = pathname.replace(FR_PREFIX_RE, '');
     return clean || '/';
 }
 

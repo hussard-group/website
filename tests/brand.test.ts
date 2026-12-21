@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const read = (path: string): Buffer => readFileSync(resolve(root, path));
 const text = (path: string): string => read(path).toString('utf8');
+const UNSAFE_SVG_RE = /<script|<image|<foreignObject/;
 
 describe('generated brand assets', () => {
     it('ships the complete favicon and PWA stack', () => {
@@ -34,7 +35,7 @@ describe('generated brand assets', () => {
         const svg = text('public/favicon.svg');
         expect(svg).toContain('viewBox="0 0 512 512"');
         expect(svg).toContain('prefers-color-scheme: dark');
-        expect(svg).not.toMatch(/<script|<image|<foreignObject/);
+        expect(svg).not.toMatch(UNSAFE_SVG_RE);
 
         const layout = text('src/layouts/Layout.astro');
         expect(layout).toContain('href="/favicon.ico" sizes="32x32"');
