@@ -1,4 +1,5 @@
 ---
+import { WebsiteSection } from '@hussard-group/design/web/WebsiteSection';
 import { messages, sectionKeys, UPDATED } from '../lib/content';
 import type { Locale } from '../lib/site';
 
@@ -15,21 +16,22 @@ const title = dict[`${kind}.title` as const].format();
 const items = sectionKeys(locale, kind, sections);
 ---
 
-<section class="website-section" data-theme="light">
-    <div class="website-section-content content-width-article">
-        <header class="website-stack website-stack--associated">
-            <h1 class="typo-display-hero">{title}</h1>
-            {showUpdated && (
-                <p class="typo-body-lg">{dict['legal.updated'].format({ date: UPDATED })}</p>
-            )}
-        </header>
-        <div class="website-prose website-prose--start">
-            {items.map((item) => (
-                <section class="website-stack website-stack--associated website-prose-section">
-                    <h2 class="typo-h3">{item.title}</h2>
-                    <p>{item.body}</p>
-                </section>
-            ))}
-        </div>
+<WebsiteSection form="chapter" measure="article" scheme="light" labelledby={`${kind}-title`}>
+    <header slot="head" class="website-section-header" data-title-role="display-hero">
+        <h1 id={`${kind}-title`} class="typo-display-hero">{title}</h1>
+        {showUpdated && (
+            <p class="typo-body-lg website-section-description">
+                {dict['legal.updated'].format({ date: UPDATED })}
+            </p>
+        )}
+    </header>
+
+    <div slot="body" class="website-prose website-prose--start">
+        {items.map((item) => (
+            <section class="website-stack website-stack--associated website-prose-section">
+                <h2 class="typo-h3">{item.title}</h2>
+                <p>{item.body}</p>
+            </section>
+        ))}
     </div>
-</section>
+</WebsiteSection>

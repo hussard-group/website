@@ -1,5 +1,7 @@
 ---
 import { buttonAttrs, labelClass } from '@hussard-group/design/button/recipe';
+import { WebsiteSection } from '@hussard-group/design/web/WebsiteSection';
+import { createSectionId } from '@hussard-group/design/website/section-theme';
 
 interface Props {
     id: string;
@@ -12,54 +14,42 @@ interface Props {
 }
 
 const { id, theme, eyebrow, title, bodies, action, href } = Astro.props;
+const titleId = createSectionId(id, title) ?? `${id}-title`;
 ---
 
-<!-- responsive-shell: page-level composition owns viewport topology -->
-<section id={id} class="website-section company" data-theme={theme}>
-    <div class="website-section-content content-width-feature">
-        <div class="company-layout">
-            <header class="company-header website-reveal">
-                <span class="typo-eyebrow">{eyebrow}</span>
-                <h2 class="typo-display-section">{title}</h2>
-            </header>
+<WebsiteSection
+    id={id}
+    form="feature"
+    measure="feature"
+    scheme={theme}
+    labelledby={titleId}
+    class="company"
+>
+    <header slot="head" class="website-section-header" data-title-role="display-section">
+        <span class="typo-eyebrow">{eyebrow}</span>
+        <h2 id={titleId} class="typo-display-section">{title}</h2>
+    </header>
 
-            <div class="company-body website-reveal">
-                {bodies.map((body) => <p class="typo-body-lg">{body}</p>)}
-                <a {...buttonAttrs({ variant: 'outline' })} href={href} rel="noopener">
-                    <span class={labelClass}>{action}</span>
-                </a>
-            </div>
-        </div>
+    <div slot="body" class="company-body">
+        {bodies.map((body) => <p class="typo-body-lg">{body}</p>)}
     </div>
-</section>
+
+    <div slot="actions" class="company-actions">
+        <a {...buttonAttrs({ variant: 'outline' })} href={href} rel="noopener">
+            <span class={labelClass}>{action}</span>
+        </a>
+    </div>
+</WebsiteSection>
 
 <style>
-.company-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--grid-gap);
-    align-items: start;
-}
-
-.company-header {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-}
-
-.company-header h2,
-.company-body p {
-    margin: 0;
-}
-
 .company-body {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: var(--website-associated-gap);
 }
 
 .company-body p {
+    margin: 0;
     max-inline-size: var(--measure-line-website);
     color: var(--text-secondary);
 }
@@ -68,10 +58,8 @@ const { id, theme, eyebrow, title, bodies, action, href } = Astro.props;
     color: var(--text-primary);
 }
 
-@media (--max-lg) {
-    .company-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--website-section-gap-md);
-    }
+.company-actions {
+    display: flex;
+    justify-content: flex-start;
 }
 </style>

@@ -41,7 +41,7 @@ export default defineConfig({
             },
             directives: [
                 "default-src 'self'",
-                "img-src 'self' data:",
+                "img-src 'self' data: https://assets.hussard.group",
                 "media-src 'self'",
                 "font-src 'self'",
                 "connect-src 'self'",

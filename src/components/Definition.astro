@@ -1,6 +1,10 @@
 ---
+import { sourceHash, uniformProjection } from '@hussard-group/design/tokens/website/compile';
+import { WebsiteSection } from '@hussard-group/design/web/WebsiteSection';
+import { createSectionId } from '@hussard-group/design/website/section-theme';
 import { messages } from '../lib/content';
 import { DEFAULT_LOCALE, type Locale } from '../lib/site';
+import DefinitionEntries from './DefinitionEntries.svelte';
 
 interface Props {
     locale?: Locale;
@@ -25,77 +29,26 @@ const entries = [
         body: dict['home.definition.engineer.body'].format(),
     },
 ];
+const plan = uniformProjection(entries.length);
+Astro.csp?.insertStyleHash({ hash: sourceHash(plan.css), kind: 'element' });
+const title = dict['nav.home'].format();
+const titleId = createSectionId('name', title) ?? 'name-title';
 ---
 
-<!-- responsive-shell: page-level composition owns viewport topology -->
-<section id="name" class="website-section" data-theme="sub-light">
-    <div class="website-section-content content-width-feature">
-        <header class="website-section-header website-reveal">
-            <div class="definition-heading">
-                <span class="typo-eyebrow">{dict['home.definition.eyebrow'].format()}</span>
-                <h2 class="typo-display-section definition-word">{dict['nav.home'].format()}</h2>
-            </div>
-        </header>
+<WebsiteSection
+    id="name"
+    form="comparison"
+    composition="flow"
+    measure="feature"
+    scheme="sub-light"
+    labelledby={titleId}
+>
+    <header slot="head" class="website-section-header" data-title-role="display-section">
+        <span class="typo-eyebrow">{dict['home.definition.eyebrow'].format()}</span>
+        <h2 id={titleId} class="typo-display-section">{title}</h2>
+    </header>
 
-        <ol class="definition-list">
-            {entries.map((entry) => (
-                <li class="definition-entry website-reveal">
-                    <span class="typo-overline">{entry.era}</span>
-                    <h3 class="typo-h3">{entry.title}</h3>
-                    <p class="typo-body">{entry.body}</p>
-                </li>
-            ))}
-        </ol>
+    <div slot="body">
+        <DefinitionEntries {entries} {plan} />
     </div>
-</section>
-
-<style>
-.definition-heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-}
-
-.definition-word {
-    margin: 0;
-    color: var(--text-primary);
-}
-
-.definition-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--grid-gap);
-    margin: 0;
-    margin-block-start: var(--website-section-gap-sm);
-    padding: 0;
-    list-style: none;
-}
-
-.definition-entry {
-    display: flex;
-    flex-direction: column;
-}
-
-.definition-entry > * {
-    margin: 0;
-}
-
-.definition-entry > .typo-overline {
-    margin-block-end: var(--space-8);
-}
-
-.definition-entry h3 {
-    margin-block-end: var(--website-card-associated-gap);
-}
-
-.definition-entry p {
-    max-inline-size: var(--measure-line-narrow);
-}
-
-@media (--max-lg) {
-    .definition-list {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--website-section-gap-md);
-    }
-}
-</style>
+</WebsiteSection>

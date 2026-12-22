@@ -1,5 +1,6 @@
 ---
 import { buttonAttrs, labelClass } from '@hussard-group/design/button/recipe';
+import { WebsiteSection } from '@hussard-group/design/web/WebsiteSection';
 import Layout from '../layouts/Layout.astro';
 import { messages } from '../lib/content';
 
@@ -12,17 +13,21 @@ const dict = messages('en');
     title={dict['notFound.pageTitle'].format()}
     description={dict['notFound.description'].format()}
 >
-    <section class="website-section" data-theme="light">
-        <div class="website-section-content content-width-article">
-            <div class="website-stack website-stack--separated">
-                <header class="website-stack website-stack--associated">
-                    <h1 class="typo-display-hero">{dict['notFound.title'].format()}</h1>
-                    <p class="typo-body-lg">{dict['notFound.body'].format()}</p>
-                </header>
-                <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href="/">
-                    <span class={labelClass}>{dict['notFound.action'].format()}</span>
-                </a>
-            </div>
+    <WebsiteSection form="actions" measure="article" scheme="light" labelledby="not-found-title">
+        <header slot="head" class="website-section-header" data-title-role="display-hero">
+            <h1 id="not-found-title" class="typo-display-hero">
+                {dict['notFound.title'].format()}
+            </h1>
+            <p class="typo-body-lg website-section-description">{dict['notFound.body'].format()}</p>
+        </header>
+
+        <div
+            slot="actions"
+            class="website-cta-buttons website-cta-buttons--wide website-cta-buttons--start"
+        >
+            <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href="/">
+                <span class={labelClass}>{dict['notFound.action'].format()}</span>
+            </a>
         </div>
-    </section>
+    </WebsiteSection>
 </Layout>

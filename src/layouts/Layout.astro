@@ -3,6 +3,7 @@ import '../styles/main.css';
 import { oklchToHex } from '@hussard-group/design/color';
 import { mobileHeadMeta } from '@hussard-group/design/head';
 import { CASCADE_STATEMENT, NeutralTriplet } from '@hussard-group/design/tokens';
+import { sourceHash } from '@hussard-group/design/tokens/website/compile';
 import { type BreadcrumbEntry, head } from '@hussard-group/shared-ts/seo';
 import BrandSprite from '../components/BrandSprite.astro';
 import Footer from '../components/Footer.astro';
@@ -89,15 +90,20 @@ const mobile = mobileHeadMeta({
         prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }],
     },
 });
+
+Astro.csp?.insertStyleHash({ hash: sourceHash(CASCADE_STATEMENT), kind: 'element' });
+if (mobile.speculationJson) {
+    Astro.csp?.insertScriptHash({ hash: sourceHash(mobile.speculationJson), kind: 'element' });
+}
 ---
 
 <!DOCTYPE html>
 <html lang={locale} data-context="website" data-theme="light">
     <head>
+        <meta charset="UTF-8">
         <!-- First evaluated style: pins cascade layer precedence before any
              dev-injected <style> tag (see design styles/base/index.css). -->
         <style is:inline set:html={CASCADE_STATEMENT} />
-        <meta charset="UTF-8">
         {mobile.tags.map((item) => {
             const Tag = item.tag;
             return <Tag {...item.attrs} />;

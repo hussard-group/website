@@ -1,5 +1,7 @@
 ---
 import { buttonAttrs, labelClass } from '@hussard-group/design/button/recipe';
+import { WebsiteSection } from '@hussard-group/design/web/WebsiteSection';
+import { createSectionId } from '@hussard-group/design/website/section-theme';
 import { messages } from '../lib/content';
 import { responsiveImage } from '../lib/media';
 import { DEFAULT_LOCALE, EMAIL, type Locale } from '../lib/site';
@@ -13,18 +15,27 @@ const dict = messages(locale);
 
 const hero = responsiveImage('/assets/images/horse.webp');
 if (!hero) throw new Error('hero image missing from media manifest');
+
+const title = dict['home.hero.title'].format();
+const titleId = createSectionId('hero', title) ?? 'hero-title';
 ---
 
-<section
-    class="website-hero website-hero--dark website-hero--rich-media website-hero--full-bleed website-hero--start"
-    data-theme="dark"
->
-    <div class="website-hero-video-overlay" aria-hidden="true"></div>
-    <picture>
+<WebsiteSection form="hero" measure="full" scheme="dark" labelledby={titleId} class="group-hero">
+    <header slot="head" class="website-section-header" data-title-role="display-hero">
+        <span class="typo-eyebrow">{dict['home.hero.eyebrow'].format()}</span>
+        <h1 id={titleId} class="typo-display-hero">{title}</h1>
+    </header>
+
+    <div slot="actions" class="website-cta-buttons website-cta-buttons--wide">
+        <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href={`mailto:${EMAIL}`}>
+            <span class={labelClass}>{dict['home.hero.action'].format()}</span>
+        </a>
+    </div>
+
+    <picture slot="media">
         <source type="image/avif" srcset={hero.avifSrcset} sizes="100vw">
         <source type="image/webp" srcset={hero.webpSrcset} sizes="100vw">
         <img
-            class="website-hero-media"
             src={hero.src}
             alt={dict['home.hero.alt'].format()}
             width={hero.width}
@@ -34,28 +45,11 @@ if (!hero) throw new Error('hero image missing from media manifest');
             fetchpriority="high"
         >
     </picture>
-    <div class="website-container inner">
-        <header class="website-section-header" data-title-role="display-hero">
-            <span class="typo-eyebrow">{dict['home.hero.eyebrow'].format()}</span>
-            <h1 class="typo-display-hero">{dict['home.hero.title'].format()}</h1>
-            <div class="website-cta-buttons website-cta-buttons--wide">
-                <a {...buttonAttrs({ variant: 'solid', tone: 'accent' })} href={`mailto:${EMAIL}`}>
-                    <span class={labelClass}>{dict['home.hero.action'].format()}</span>
-                </a>
-            </div>
-        </header>
-    </div>
-</section>
+</WebsiteSection>
 
 <style>
 /* Longer headline than the shared hero: 25 characters per line keeps it on two lines. */
-.website-hero {
+.group-hero {
     --website-hero-title-measure: calc(25 * var(--measure-char));
-}
-
-/* The picture wrapper is a pure format-selection indirection: it must not
-   participate in the hero grid. */
-.website-hero picture {
-    display: contents;
 }
 </style>

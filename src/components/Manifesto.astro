@@ -1,4 +1,6 @@
 ---
+import { WebsiteSection } from '@hussard-group/design/web/WebsiteSection';
+import { createSectionId } from '@hussard-group/design/website/section-theme';
 import { messages } from '../lib/content';
 import { DEFAULT_LOCALE, type Locale } from '../lib/site';
 
@@ -8,6 +10,8 @@ interface Props {
 
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const dict = messages(locale);
+const lede = dict['home.manifesto.lede'].format();
+const titleId = createSectionId('vision', lede) ?? 'vision-title';
 const movements = [
     {
         title: dict['home.manifesto.law.title'].format(),
@@ -32,50 +36,35 @@ const movements = [
 ];
 ---
 
-<!-- responsive-shell: page-level composition owns viewport topology -->
-<section id="vision" class="website-section manifesto" data-theme="light">
-    <div class="website-section-content content-width-feature">
-        <div class="manifesto-layout">
-            <aside class="manifesto-aside website-reveal">
-                <span class="typo-eyebrow">{dict['home.manifesto.eyebrow'].format()}</span>
-                <p class="typo-display-section manifesto-lede">
-                    {dict['home.manifesto.lede'].format()}
-                </p>
-            </aside>
+<WebsiteSection
+    id="vision"
+    form="chapter"
+    composition="triad"
+    measure="feature"
+    scheme="light"
+    labelledby={titleId}
+    class="manifesto"
+>
+    <header slot="head" class="website-section-header" data-title-role="display-section">
+        <span class="typo-eyebrow">{dict['home.manifesto.eyebrow'].format()}</span>
+        <h2 id={titleId} class="typo-display-section manifesto-lede">{lede}</h2>
+    </header>
 
-            <div class="manifesto-body">
-                {movements.map((movement) => (
-                    <article class="manifesto-movement website-reveal">
-                        <h2 class="typo-h2">{movement.title}</h2>
-                        <div class="manifesto-copy">
-                            <p class="typo-body-lg">{movement.body1}</p>
-                            <p class="typo-body">{movement.body2}</p>
-                        </div>
-                    </article>
-                ))}
-            </div>
-        </div>
+    <div slot="body" class="manifesto-body">
+        {movements.map((movement) => (
+            <article class="manifesto-movement">
+                <h3 class="typo-h2">{movement.title}</h3>
+                <div class="manifesto-copy">
+                    <p class="typo-body-lg">{movement.body1}</p>
+                    <p class="typo-body">{movement.body2}</p>
+                </div>
+            </article>
+        ))}
     </div>
-</section>
+</WebsiteSection>
 
 <style>
-.manifesto-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--grid-gap);
-    align-items: start;
-}
-
-.manifesto-aside {
-    position: sticky;
-    inset-block-start: var(--website-sticky-top);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-}
-
 .manifesto-lede {
-    margin: 0;
     max-inline-size: var(--measure-line-narrow);
     color: var(--text-primary);
 }
@@ -86,40 +75,24 @@ const movements = [
     gap: var(--website-section-gap-lg);
 }
 
-.manifesto-movement {
-    display: flex;
-    flex-direction: column;
-    gap: var(--website-associated-gap);
-}
-
-.manifesto-movement > * {
-    margin: 0;
-}
-
+.manifesto-movement,
 .manifesto-copy {
     display: flex;
     flex-direction: column;
     gap: var(--website-associated-gap);
 }
 
+.manifesto-movement > *,
 .manifesto-copy p {
     margin: 0;
+}
+
+.manifesto-copy p {
     max-inline-size: var(--measure-line-website);
     color: var(--text-secondary);
 }
 
 .manifesto-copy p:first-child {
     color: var(--text-primary);
-}
-
-@media (--max-lg) {
-    .manifesto-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--website-section-gap-md);
-    }
-
-    .manifesto-aside {
-        position: static;
-    }
 }
 </style>
